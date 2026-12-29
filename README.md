@@ -2,7 +2,7 @@
 
 A cinematic, all-black theme for Jellyfin 12. Artwork fills the page, white is the only accent, and glass appears only on controls that float over a picture.
 
-![Home page](docs/home.png)
+![Home page](docs/home.webp)
 
 ## Install
 
@@ -12,7 +12,9 @@ In Jellyfin, open **Dashboard > Branding** and paste this into **Custom CSS code
 @import url("https://cdn.jsdelivr.net/gh/jaydenmistry/superfine@main/superfine.css");
 ```
 
-Save, then refresh. To try it for yourself first, paste the same line into **Settings > Display > Custom CSS code** instead. That only affects the browser you are using.
+Save, then refresh. If you once picked a **Legacy** display mode on a device, set **Settings > Display > Display mode** back to **Auto** there to get the new top bar.
+
+To try it for yourself first, paste the same line into **Settings > Display > Custom CSS code** instead. That only affects the browser you are using.
 
 ## What it covers
 
@@ -20,16 +22,16 @@ Save, then refresh. To try it for yourself first, paste the same line into **Set
 |---|---|
 | Works with | Jellyfin 12, in its default (Modern) layout |
 | Phones and tablets | Yes, in the browser and in Jellyfin's Android and iOS apps |
-| LG and Samsung TVs | Yes, including Samsung TVs from 2020 |
+| LG and Samsung TVs | Yes. The TV layout is tested in Chromium 69, the browser inside Samsung TVs from 2020 |
 | Not affected | Apps with their own interface (Android TV, Apple TV, Roku, Swiftfin) and the admin dashboard, because Jellyfin does not load custom CSS there |
 
-![Show page](docs/show.png)
+![Show page](docs/show.webp)
 
 <p>
-  <img src="docs/phone-home.png" width="24%" alt="Home page on a phone">
-  <img src="docs/phone-show.png" width="24%" alt="Show page on a phone">
-  <img src="docs/phone-library.png" width="24%" alt="Library on a phone">
-  <img src="docs/phone-album.png" width="24%" alt="Album on a phone">
+  <img src="docs/phone-home.webp" width="24%" alt="Home page on a phone">
+  <img src="docs/phone-show.webp" width="24%" alt="Show page on a phone">
+  <img src="docs/phone-library.webp" width="24%" alt="Library on a phone">
+  <img src="docs/phone-album.webp" width="24%" alt="Album on a phone">
 </p>
 
 ## Options
@@ -72,4 +74,4 @@ The TV layout has to work in Chromium 69, which is what a 2020 Samsung TV runs. 
 
 Superfine started from [ElegantFin](https://github.com/lscambo13/ElegantFin) by lscambo13 and is released under the same license, the [GNU GPL version 2](LICENSE).
 
-The files in `fonts/` are not covered by that license. They are subsets of Apple's SF Pro, © Apple Inc., under Apple's own font license. The posters and artwork in the screenshots are made up for this project.
+The files in `fonts/` are not covered by that license. They belong to their original owner, whose copyright and license notices are inside each file. The posters and artwork in the screenshots are made up for this project.

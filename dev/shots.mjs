@@ -16,12 +16,13 @@ const DEVICES = {
     desktop: { width: 1440, height: 900, layout: 'modern' },
     phone: { width: 390, height: 844, scale: 2, mobile: true, layout: 'modern',
         userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' },
+    legacy: { width: 1440, height: 900, layout: 'desktop-legacy' },
     tablet: { width: 1024, height: 768, layout: 'modern' },
     tv: { width: 1920, height: 1080, layout: 'tv', binary: process.env.CHROME_TV,
         userAgent: 'Mozilla/5.0 (SMART-TV; LINUX; Tizen 5.5) AppleWebKit/537.36 (KHTML, like Gecko) Version/5.5 TV Safari/537.36 Chrome/69.0.3497.106' }
 };
 const chosen = Object.keys(DEVICES).filter(name => args.includes(name));
-const devices = chosen.length ? chosen : Object.keys(DEVICES);
+const devices = chosen.length ? chosen : Object.keys(DEVICES).filter(name => name !== 'legacy');
 
 // A second login with the same device id would cancel the first, so each run gets its own.
 const headers = { Authorization: `MediaBrowser Client="superfine-dev", Device="shots", DeviceId="superfine-shots-${process.pid}", Version="1"`, 'Content-Type': 'application/json' };

@@ -90,7 +90,7 @@
 /* Search */
 .searchFields {
     max-width: 44rem;
-    margin: 0 auto;
+    margin: 0.75rem auto 0;
 }
 
 .searchFieldsInner .inputLabel {
@@ -101,10 +101,12 @@
     margin: 0;
 }
 
-.searchFieldsInner > .material-icons,
-.searchfields-icon {
+.searchFieldsInner > .searchfields-icon {
+    align-self: center;
+    margin: 0;
+    margin-inline-end: 0.75rem;
     color: var(--sf-dim);
-    font-size: 1.25rem;
+    font-size: 1.375rem;
 }
 
 .searchfields-txtSearch {

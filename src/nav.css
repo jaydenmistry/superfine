@@ -255,3 +255,9 @@
 .MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .Mui-disabled {
     color: var(--sf-faint);
 }
+
+/* Devices still set to a Legacy display mode keep the old bar. It only needs to stay readable. */
+.layout-desktop .skinHeader:not(.osdHeader),
+.layout-mobile .skinHeader:not(.osdHeader) {
+    background: linear-gradient(rgba(0, 0, 0, 0.9) 30%, transparent);
+}

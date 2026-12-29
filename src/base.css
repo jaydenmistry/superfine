@@ -33,7 +33,10 @@ textarea {
 h1,
 h2,
 h3,
-.sectionTitle {
+.sectionTitle,
+.MuiTypography-h1,
+.MuiTypography-h2,
+.MuiTypography-h3 {
     font-weight: 700;
     letter-spacing: -0.012em;
     line-height: 1.2;
