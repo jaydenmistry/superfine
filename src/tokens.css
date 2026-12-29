@@ -1,0 +1,86 @@
+/* The palette, type and spacing everything else is built from, mapped onto Jellyfin's own variables. */
+:root {
+    --sf-bg: #000;
+    --sf-raised: #1c1c1e;
+    --sf-field: #2c2c2e;
+    --sf-text: #fff;
+    --sf-dim: rgba(235, 235, 245, 0.62);
+    --sf-faint: rgba(235, 235, 245, 0.32);
+    --sf-line: rgba(255, 255, 255, 0.1);
+    --sf-hover: rgba(255, 255, 255, 0.1);
+    --sf-press: rgba(255, 255, 255, 0.18);
+    --sf-danger: #ff453a;
+
+    --sf-gutter: 3.3%;
+    --sf-nav: 4.25rem;
+    --sf-glass-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.34), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    --sf-lift: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.75);
+    --sf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --sf-font: "International", -apple-system, "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", system-ui, sans-serif;
+}
+
+/* Black only: this wins over whichever built-in theme a user has picked. */
+:root,
+:root[data-theme] {
+    color-scheme: dark;
+
+    --jf-card-borderRadius: var(--sf-radius);
+
+    --jf-palette-background-default: var(--sf-bg);
+    --jf-palette-background-defaultChannel: 0 0 0;
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-background-paper: var(--sf-raised);
+    --jf-palette-background-paperChannel: 28 28 30;
+
+    --jf-palette-primary-main: var(--sf-accent);
+    --jf-palette-primary-light: var(--sf-accent);
+    --jf-palette-primary-dark: var(--sf-accent);
+    --jf-palette-primary-contrastText: var(--sf-on-accent);
+    --jf-palette-primary-mainChannel: 255 255 255;
+    --jf-palette-primary-contrastTextChannel: 0 0 0;
+    --jf-palette-secondary-main: var(--sf-accent);
+    --jf-palette-secondary-light: var(--sf-accent);
+    --jf-palette-secondary-dark: var(--sf-accent);
+    --jf-palette-secondary-contrastText: var(--sf-on-accent);
+    --jf-palette-secondary-mainChannel: 255 255 255;
+    --jf-palette-error-main: var(--sf-danger);
+    --jf-palette-error-dark: #d70015;
+    --jf-palette-error-light: #ff6961;
+    --jf-palette-error-contrastText: #fff;
+    --jf-palette-starIcon-main: var(--sf-text);
+
+    --jf-palette-text-primary: var(--sf-text);
+    --jf-palette-text-primaryChannel: 255 255 255;
+    --jf-palette-text-secondary: var(--sf-dim);
+    --jf-palette-text-secondaryChannel: 235 235 245;
+    --jf-palette-text-disabled: var(--sf-faint);
+    --jf-palette-divider: var(--sf-line);
+    --jf-palette-action-active: var(--sf-text);
+    --jf-palette-action-hover: var(--sf-hover);
+    --jf-palette-action-focus: var(--sf-press);
+    --jf-palette-action-selected: var(--sf-press);
+    --jf-palette-action-selectedOpacity: 0.16;
+    --jf-palette-action-disabled: var(--sf-faint);
+
+    --jf-palette-AppBar-defaultBg: transparent;
+    --jf-palette-AppBar-darkBg: transparent;
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-Button-inheritContainedBg: var(--sf-field);
+    --jf-palette-Button-inheritContainedHoverBg: #3a3a3c;
+    --jf-palette-FilledInput-bg: var(--sf-field);
+    --jf-palette-FilledInput-hoverBg: #363639;
+    --jf-palette-FilledInput-borderColor: transparent;
+    --jf-palette-SnackbarContent-bg: var(--sf-raised);
+    --jf-palette-SnackbarContent-color: var(--sf-text);
+    --jf-palette-Alert-infoFilledBg: var(--sf-field);
+    --jf-palette-Alert-infoFilledColor: var(--sf-text);
+}
+
+/* No blur for people who have asked their device for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --sf-glass-blur: none;
+        --sf-glass-fill: #1c1c1e;
+    }
+}

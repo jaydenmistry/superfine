@@ -1,0 +1,128 @@
+/* Login, search, settings and Live TV */
+
+/* Login: just the form, in the middle of a black page */
+:root:has(#loginPage:not(.hide)) .MuiAppBar-root {
+    display: none;
+}
+
+#loginPage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    margin-top: calc(-1 * var(--sf-nav));
+    padding: 2rem 0 !important;
+}
+
+#loginPage.hide {
+    display: none !important;
+}
+
+#loginPage .padded-left {
+    width: 100%;
+    max-width: 25rem;
+    margin: 0 auto;
+    padding: 0 1.25rem !important;
+}
+
+#loginPage h1.sectionTitle {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+#loginPage .raised {
+    margin: 0.625rem 0 0;
+    padding: 0.95em 1em;
+    font-size: 1rem;
+}
+
+#loginPage .readOnlyContent {
+    margin: 0;
+}
+
+/* Search */
+.searchFields {
+    max-width: 44rem;
+    margin: 0 auto;
+}
+
+.searchFieldsInner > .material-icons,
+.searchfields-icon {
+    color: var(--sf-dim);
+    font-size: 1.25rem;
+}
+
+.searchfields-txtSearch {
+    font-size: 1.0625rem;
+}
+
+/* Settings: grouped rows on a raised panel */
+#myPreferencesMenuPage .verticalSection {
+    margin-bottom: 2rem;
+}
+
+#myPreferencesMenuPage .verticalSection > .sectionTitle {
+    margin: 0 0 0.75rem;
+    padding: 0 0.25rem;
+}
+
+#myPreferencesMenuPage .verticalSection > .emby-button {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: var(--sf-raised);
+}
+
+#myPreferencesMenuPage .verticalSection > .sectionTitle + .emby-button {
+    border-radius: 16px 16px 0 0;
+}
+
+#myPreferencesMenuPage .verticalSection > .emby-button:last-child {
+    border-radius: 0 0 16px 16px;
+}
+
+#myPreferencesMenuPage .listItem {
+    padding: 0.4rem 1rem;
+    border-radius: inherit;
+}
+
+#myPreferencesMenuPage .listItemIcon {
+    color: var(--sf-text);
+    background: transparent;
+    font-size: 1.375rem;
+}
+
+#myPreferencesMenuPage .listItemBodyText {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Which build is loaded, at the bottom of Settings */
+#myPreferencesMenuPage > div::after {
+    content: "Superfine __VERSION__";
+    display: block;
+    margin: 1rem 0 2rem;
+    color: var(--sf-faint);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+/* Live TV guide */
+.guide-channelHeaderCell,
+.channelPrograms,
+.programCell {
+    border-color: var(--sf-line);
+}
+
+.channelHeaderCell,
+.guide-channelTimeslotHeader,
+.timeslotHeaders {
+    background: var(--sf-bg);
+}
+
+.programCell-active {
+    background: var(--sf-hover) !important;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "superfine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A cinematic, all-black theme for Jellyfin 12",
+  "license": "GPL-2.0-only",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node --watch-path=src scripts/build.mjs",
+    "shots": "node dev/shots.mjs"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.30.0"
+  }
+}

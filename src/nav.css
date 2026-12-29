@@ -1,0 +1,257 @@
+/* The top bar, side drawer and library toolbar in Jellyfin's Modern layout */
+
+.MuiAppBar-root {
+    color: var(--sf-text);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+/* Once you scroll, content fades out under the bar instead of meeting a hard edge. */
+.MuiAppBar-root::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: -1.75rem;
+    left: 0;
+    z-index: -1;
+    background: linear-gradient(rgba(0, 0, 0, 0.94) 40%, transparent);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+}
+
+.MuiAppBar-colorDefault::before {
+    opacity: 1;
+}
+
+.MuiAppBar-root > .MuiToolbar-root:first-child {
+    min-height: var(--sf-nav);
+}
+
+/* The links, in one floating pill */
+.MuiToolbar-root:first-child > .MuiStack-root {
+    max-width: 100%;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--sf-glass-fill);
+    -webkit-backdrop-filter: var(--sf-glass-blur);
+    backdrop-filter: var(--sf-glass-blur);
+    border-radius: 99px;
+    box-shadow: var(--sf-glass-edge);
+}
+
+.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root {
+    flex: none;
+    min-width: 0;
+    padding: 0.45rem 1.05rem;
+    color: rgba(255, 255, 255, 0.78);
+    border-radius: 99px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: color 0.2s, background 0.2s;
+}
+
+.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root:hover {
+    color: var(--sf-text);
+    background: var(--sf-hover);
+}
+
+.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-startIcon {
+    display: none;
+}
+
+/* The first link carries the server's name, which is often all lower case. */
+.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root:first-child {
+    text-transform: capitalize;
+}
+
+/* Current page. Jellyfin marks libraries itself but not Home, so Home lights up when nothing else is. */
+.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-textPrimary,
+.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-textPrimary:hover,
+:root:has(#indexPage:not(.hide)) .MuiToolbar-root:first-child > .MuiStack-root:not(:has(> .MuiButton-textPrimary)) > .MuiButton-root:first-child {
+    color: var(--sf-on-accent);
+    background: var(--sf-accent);
+}
+
+/* SyncPlay, Cast and Search share a capsule; the profile picture sits next to it. */
+.MuiToolbar-root:first-child > .MuiBox-root {
+    flex-grow: 0;
+    align-items: center;
+}
+
+.MuiToolbar-root:first-child > .MuiBox-root:not(:last-child) {
+    margin-inline-start: auto;
+    padding: 3px;
+    background: var(--sf-glass-fill);
+    -webkit-backdrop-filter: var(--sf-glass-blur);
+    backdrop-filter: var(--sf-glass-blur);
+    border-radius: 99px;
+    box-shadow: var(--sf-glass-edge);
+}
+
+.MuiToolbar-root:first-child > .MuiBox-root:not(:last-child) .MuiIconButton-root {
+    width: 2.375rem;
+    height: 2.375rem;
+    padding: 0;
+}
+
+.MuiToolbar-root:first-child .MuiSvgIcon-root {
+    font-size: 1.3rem;
+}
+
+.MuiIconButton-root:hover {
+    background: var(--sf-hover);
+}
+
+.MuiToolbar-root:first-child > .MuiBox-root:last-child {
+    margin-inline-start: 0.625rem;
+}
+
+.MuiToolbar-root:first-child > .MuiBox-root:last-child .MuiIconButton-root {
+    padding: 0;
+}
+
+.MuiAppBar-root .MuiAvatar-root {
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--sf-text);
+    background-color: var(--sf-field);
+}
+
+/* Menu and back buttons, shown on phones and in Jellyfin's apps */
+.MuiToolbar-root:first-child > .MuiIconButton-root {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    background: var(--sf-glass-fill);
+    -webkit-backdrop-filter: var(--sf-glass-blur);
+    backdrop-filter: var(--sf-glass-blur);
+    box-shadow: var(--sf-glass-edge);
+}
+
+.MuiToolbar-root:first-child > .MuiIconButton-root + .MuiIconButton-root {
+    margin-inline-start: 0.5rem;
+}
+
+/* With room to spare the pill is centered. The side columns can shrink, so a server with many
+   libraries pushes it aside instead of covering the buttons. */
+@media (min-width: 900px) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child {
+        display: grid;
+        grid-template-columns: 2.75rem minmax(0, 1fr) auto minmax(max-content, 1fr) 2.75rem;
+        column-gap: 0.625rem;
+        align-items: center;
+    }
+
+    .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root {
+        grid-column: 4;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child:not(:nth-child(2)) {
+        grid-column: 5;
+        margin: 0;
+    }
+}
+
+/* Drawer (phones and small windows) */
+.MuiDrawer-paper {
+    width: min(19rem, 82vw);
+    padding: 0.75rem;
+    background: rgba(22, 22, 24, 0.86);
+    -webkit-backdrop-filter: blur(40px) saturate(1.8);
+    backdrop-filter: blur(40px) saturate(1.8);
+    border: 0;
+    box-shadow: 0 0 5rem rgba(0, 0, 0, 0.8);
+}
+
+.MuiDrawer-paper .MuiListItemButton-root {
+    padding: 0.6rem 0.875rem;
+    border-radius: 12px;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root:hover {
+    background: var(--sf-hover);
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+    background: var(--sf-press);
+}
+
+.MuiDrawer-paper .MuiListItemIcon-root {
+    min-width: 2.5rem;
+    color: var(--sf-text);
+}
+
+.MuiDrawer-paper .MuiListItemText-primary {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.MuiDrawer-paper .MuiListSubheader-root {
+    color: var(--sf-dim);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.MuiDrawer-paper .MuiDivider-root {
+    margin: 0.5rem 0.875rem;
+    border-color: var(--sf-line);
+}
+
+/* Library toolbar: big title on the left, tools on the right */
+.MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root {
+    min-height: 3.5rem;
+}
+
+.MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root > .MuiButton-root {
+    margin-inline-start: -0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+}
+
+.MuiAppBar-root .MuiTypography-h2 {
+    font-size: 1.875rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root {
+    padding: 3px;
+    background: var(--sf-glass-fill);
+    -webkit-backdrop-filter: var(--sf-glass-blur);
+    backdrop-filter: var(--sf-glass-blur);
+    border-radius: 99px;
+    box-shadow: var(--sf-glass-edge);
+}
+
+.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiButton-root,
+.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiIconButton-root {
+    min-width: 2.375rem;
+    height: 2.375rem;
+    padding: 0 0.7rem;
+    color: var(--sf-text);
+    background: transparent;
+    border: 0;
+    border-radius: 99px !important;
+    font-size: 0.9375rem;
+}
+
+.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiButtonBase-root:hover {
+    background: var(--sf-hover);
+}
+
+.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .Mui-disabled {
+    color: var(--sf-faint);
+}

@@ -1,0 +1,108 @@
+// Screenshot every page of the test server at desktop, phone and TV size, in parallel.
+//
+//   CHROME=/path/to/chrome node dev/shots.mjs                        everything
+//   node dev/shots.mjs desktop phone --only home,movie               some of it
+//   CHROME_TV=/path/to/chromium-69 node dev/shots.mjs tv             TV pages in the TV's own browser version
+//
+// Images go to .dev/shots/. Failed requests, script errors and sideways overflow are printed.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { launch, wait } from './browser.mjs';
+
+const BASE = process.env.BASE ?? 'http://127.0.0.1:8097';
+const OUT = new URL('../.dev/shots/', import.meta.url);
+const args = process.argv.slice(2);
+const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
+const DEVICES = {
+    desktop: { width: 1440, height: 900, layout: 'modern' },
+    phone: { width: 390, height: 844, scale: 2, mobile: true, layout: 'modern',
+        userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' },
+    tv: { width: 1920, height: 1080, layout: 'tv', binary: process.env.CHROME_TV,
+        userAgent: 'Mozilla/5.0 (SMART-TV; LINUX; Tizen 5.5) AppleWebKit/537.36 (KHTML, like Gecko) Version/5.5 TV Safari/537.36 Chrome/69.0.3497.106' }
+};
+const chosen = Object.keys(DEVICES).filter(name => args.includes(name));
+const devices = chosen.length ? chosen : Object.keys(DEVICES);
+
+// A second login with the same device id would cancel the first, so each run gets its own.
+const headers = { Authorization: `MediaBrowser Client="superfine-dev", Device="shots", DeviceId="superfine-shots-${process.pid}", Version="1"`, 'Content-Type': 'application/json' };
+const session = await fetch(`${BASE}/Users/AuthenticateByName`, { method: 'POST', headers, body: '{"Username":"dev","Pw":"dev"}' }).then(r => r.json());
+const get = path => fetch(BASE + path, { headers: { Authorization: `${headers.Authorization}, Token="${session.AccessToken}"` } }).then(r => r.json());
+const user = session.User.Id;
+const { Items: views } = await get(`/UserViews?userId=${user}`);
+const { Items: items } = await get(`/Items?userId=${user}&recursive=true&includeItemTypes=Movie,Series,Season,Episode,MusicAlbum,MusicArtist`);
+const { Items: people } = await get(`/Persons?searchTerm=${encodeURIComponent('Mara Ellison')}`);
+const view = name => views.find(v => v.Name === name).Id;
+const item = (type, name) => items.find(i => i.Type === type && (!name || i.Name === name)).Id;
+const details = id => `details?id=${id}&serverId=${session.ServerId}`;
+
+const PAGES = {
+    login: { path: 'login', loggedOut: true, ready: '#loginPage:not(.hide)' },
+    home: { path: 'home', ready: '#homeTab .card' },
+    'home-hover': { path: 'home', ready: '#homeTab .card', on: ['desktop'], act: page => page.hover('#homeTab .section1 .card, #homeTab .card[data-positionticks]', 1) },
+    movies: { path: `movies?topParentId=${view('Movies')}&collectionType=movies`, ready: '.card' },
+    shows: { path: `tv?topParentId=${view('Shows')}&collectionType=tvshows`, ready: '.card' },
+    music: { path: `music?topParentId=${view('Music')}&collectionType=music`, ready: '.card' },
+    movie: { path: details(item('Movie', 'Tidewater')), ready: '#itemDetailPage:not(.hide) .btnPlay' },
+    'movie-nologo': { path: details(item('Movie', 'Paper Lanterns')), ready: '#itemDetailPage:not(.hide) .btnPlay' },
+    'movie-more': { path: details(item('Movie', 'Tidewater')), ready: '#itemDetailPage:not(.hide) .btnPlay', act: page => page.run('window.scrollTo(0, 700)') },
+    show: { path: details(item('Series')), ready: '#itemDetailPage:not(.hide) .btnPlay' },
+    season: { path: details(item('Season', 'Season 2')), ready: '#childrenContent .listItem, #childrenContent .card' },
+    episode: { path: details(item('Episode', 'Answering Back')), ready: '#itemDetailPage:not(.hide) .btnPlay' },
+    person: { path: details(people[0].Id), ready: '#itemDetailPage:not(.hide) .card' },
+    artist: { path: details(item('MusicArtist', 'Night Ferry')), ready: '#itemDetailPage:not(.hide) .card' },
+    album: { path: details(item('MusicAlbum')), ready: '#childrenContent .listItem' },
+    search: { path: 'search?query=the', ready: '.searchResults .card' },
+    settings: { path: 'mypreferencesmenu', ready: '#myPreferencesMenuPage .listItem' },
+    display: { path: 'mypreferencesdisplay', ready: 'main form' },
+    playback: { path: 'mypreferencesplayback', ready: '#languagePreferencesPage' },
+    menu: { path: 'home', ready: '#homeTab .card', on: ['desktop', 'phone'], act: async page => { await page.click('.MuiAppBar-root .MuiAvatar-root'); await wait(500); } },
+    actions: { path: details(item('Movie', 'Tidewater')), ready: '#itemDetailPage:not(.hide) .btnPlay', act: async page => { await page.run('document.querySelector(".btnMoreCommands").click()'); await wait(500); } },
+    player: { path: details(item('Episode', 'Answering Back')), ready: '#itemDetailPage:not(.hide) .btnPlay', act: async page => {
+        await page.run('document.querySelector(".btnPlay").click()');
+        await page.until('document.querySelector("video")?.readyState > 2', 12000);
+        await wait(700);
+        await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 300, y: 300 });
+        await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 340, y: 320 });
+        await wait(500);
+    } }
+};
+
+const credentials = JSON.stringify({ Servers: [{ ManualAddress: BASE, manualAddressOnly: true, LastConnectionMode: 2, Id: session.ServerId, Name: 'Home', UserId: user, AccessToken: session.AccessToken, DateLastAccessed: Date.now() }] });
+await mkdir(OUT, { recursive: true });
+
+async function capture(browser, device, name) {
+    const { path, ready, act, loggedOut } = PAGES[name];
+    const { layout, ...screen } = DEVICES[device];
+    const page = await browser.open({ ...screen, origin: BASE, storage: { layout, enableAutoLogin: 'true', jellyfin_credentials: loggedOut ? '{}' : credentials } });
+    await page.goto(`${BASE}/web/#/${path}`);
+    const found = await page.until(`document.querySelector(${JSON.stringify(ready)}) && document.fonts.status === "loaded"`);
+    await page.idle();
+    if (act) await act(page);
+    await page.idle(300, 3000);
+    await writeFile(new URL(`${device}-${name}.png`, OUT), await page.shot());
+    const overflow = await page.run('(() => { const x = scrollX; scrollTo(9999, scrollY); const moved = scrollX - x; scrollTo(x, scrollY); return moved; })()');
+    const notes = [...new Set(page.problems)];
+    if (!found) notes.unshift(`never saw ${ready}`);
+    if (overflow > 0) notes.push(`page scrolls sideways by ${overflow}px`);
+    await page.close();
+    return notes.map(note => `${device}-${name}: ${note}`);
+}
+
+// Tabs in one browser share a login, so logged-out pages get a browser of their own.
+const jobs = devices.flatMap(device => {
+    const names = Object.keys(PAGES).filter(name => (!only || only.includes(name)) && (!PAGES[name].on || PAGES[name].on.includes(device)));
+    return [names.filter(name => PAGES[name].loggedOut), names.filter(name => !PAGES[name].loggedOut)].filter(queue => queue.length).map(queue => ({ device, queue }));
+});
+const reports = await Promise.all(jobs.map(async ({ device, queue }) => {
+    const browser = await launch(DEVICES[device].binary ?? process.env.CHROME);
+    const notes = [];
+    const worker = async () => {
+        while (queue.length) {
+            const name = queue.shift();
+            notes.push(...await capture(browser, device, name).catch(error => [`${device}-${name}: ${error.message}`]));
+        }
+    };
+    await Promise.all(Array.from({ length: Number(process.env.TABS ?? 5) }, worker));
+    await browser.close();
+    return notes;
+}));
+console.log(reports.flat().join('\n') || 'No problems found');

@@ -1,0 +1,293 @@
+/* Posters, thumbnails and the rows they sit in */
+
+.sectionTitle {
+    margin: 0;
+    color: var(--sf-text);
+    font-size: 1.375rem;
+}
+
+.sectionTitleContainer {
+    margin-bottom: 0.25rem;
+}
+
+.sectionTitleTextButton {
+    color: var(--sf-text) !important;
+}
+
+.sectionTitleTextButton > .material-icons {
+    color: var(--sf-faint);
+    font-size: 0.8em;
+}
+
+.homePage .verticalSection {
+    margin-bottom: 1.5rem;
+}
+
+.emby-scrollbuttons-button {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    color: var(--sf-text);
+    font-size: 1rem;
+}
+
+.emby-scrollbuttons-button:disabled {
+    opacity: 0.25;
+}
+
+/* Artwork: rounded, no borders */
+.cardScalable {
+    border-radius: var(--sf-radius);
+    box-shadow: none;
+    transition: transform 0.35s var(--sf-ease), box-shadow 0.35s;
+}
+
+.cardBox:not(.visualCardBox) .cardPadder {
+    background: var(--sf-raised);
+}
+
+.cardPadder .cardImageIcon,
+.cardImageIcon {
+    color: rgba(255, 255, 255, 0.22);
+}
+
+.defaultCardBackground {
+    background: var(--sf-raised);
+}
+
+/* Titles */
+.cardText {
+    padding: 0.15em 0.1em 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+
+.cardText-first {
+    padding-top: 0.75em;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.cardText-first > .button-link {
+    font-weight: 600;
+}
+
+.cardTextCentered,
+.cardTextCentered > .textActionButton {
+    text-align: start !important;
+}
+
+.cardText-secondary,
+.cardText-secondary > .button-link {
+    color: var(--sf-dim);
+    font-weight: 400;
+}
+
+.homeSectionsContainer .card[data-type="Movie"].overflowPortraitCard .cardText,
+.homeSectionsContainer .card[data-type="Series"].overflowPortraitCard .cardText,
+.homeSectionsContainer .card[data-type="BoxSet"].overflowPortraitCard .cardText,
+#similarCollapsible .cardText {
+    display: var(--sf-poster-labels);
+}
+
+/* The My Media cards already have the library's name on them. */
+.homeSectionsContainer .card[data-type="CollectionFolder"] .cardText {
+    display: none;
+}
+
+/* Watch progress: a slim white bar inside the artwork */
+.innerCardFooterClear {
+    background: transparent;
+}
+
+.innerCardFooter .itemProgressBar {
+    height: 4px;
+    margin: 0 0.75rem 0.75rem;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.32);
+    border-radius: 99px;
+}
+
+.itemProgressBarForeground,
+.itemLinearProgress .MuiLinearProgress-bar {
+    background: var(--sf-accent) !important;
+}
+
+/* The same bar on library pages, which are built differently */
+.itemLinearProgress {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.32) !important;
+    border-radius: 99px;
+}
+
+.card[data-positionticks]:not([data-positionticks="0"]) .innerCardFooterClear,
+.innerCardFooterClear:has(.itemProgressBar) {
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
+}
+
+/* Watched and unwatched badges */
+.cardIndicators {
+    top: 0.5rem;
+}
+
+[dir="ltr"] .cardIndicators {
+    right: 0.5rem;
+}
+
+[dir="rtl"] .cardIndicators {
+    left: 0.5rem;
+}
+
+.indicator,
+.playedIndicator,
+.countIndicator {
+    min-width: 1.5rem;
+    height: 1.5rem;
+    color: var(--sf-text);
+    background: rgba(20, 20, 22, 0.72);
+    border-radius: 99px;
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.24);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-feature-settings: "tnum";
+}
+
+.indicatorIcon {
+    font-size: 0.875rem;
+}
+
+/* Pointing at a card lifts it and lights its top edge */
+.cardOverlayContainer {
+    background: radial-gradient(120% 90% at 50% -10%, rgba(255, 255, 255, 0.24), transparent 60%), linear-gradient(transparent 55%, rgba(0, 0, 0, 0.55));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card-hoverable:hover {
+        z-index: 2;
+    }
+
+    .card-hoverable:hover .cardScalable {
+        transform: scale(var(--sf-hover-scale));
+        box-shadow: var(--sf-lift);
+    }
+
+    .card-hoverable:active .cardScalable {
+        transform: scale(1);
+        transition-duration: 0.12s;
+    }
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary {
+    top: auto;
+    bottom: 0.625rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
+    padding: 0;
+    color: var(--sf-on-accent);
+    background: var(--sf-accent);
+    font-size: 1rem;
+}
+
+[dir="ltr"] .cardOverlayContainer > .cardOverlayFab-primary {
+    left: 0.625rem;
+}
+
+[dir="rtl"] .cardOverlayContainer > .cardOverlayFab-primary {
+    right: 0.625rem;
+    left: auto;
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary:hover {
+    color: var(--sf-on-accent);
+    background: var(--sf-accent);
+    transform: scale(1.08);
+}
+
+.cardOverlayButton-br {
+    bottom: 0.625rem;
+}
+
+[dir="ltr"] .cardOverlayButton-br {
+    right: 0.5rem;
+}
+
+[dir="rtl"] .cardOverlayButton-br {
+    left: 0.5rem;
+}
+
+.cardOverlayButton {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    color: var(--sf-text);
+    font-size: 1rem;
+}
+
+.cardOverlayButtonIcon {
+    font-size: 1.3em;
+}
+
+/* Watched and Favorite are in the "..." menu, so they stay out of the artwork's way. */
+.cardOverlayButton-br > .cardOverlayButton:not(:last-child) {
+    display: none;
+}
+
+/* Cast photos are round */
+.personCard .cardScalable,
+.personCard .cardImageContainer,
+.personCard .cardPadder,
+.personCard .cardOverlayContainer,
+.personCard .blurhash-canvas {
+    border-radius: 50%;
+}
+
+.personCard .cardPadder {
+    padding-bottom: 100%;
+}
+
+.personCard .cardImageContainer {
+    background-position: center 18%;
+    background-size: cover;
+}
+
+.personCard .cardText {
+    text-align: center;
+}
+
+/* Resume and Next Up cards can be made bigger */
+.homeSectionsContainer .section1 .overflowBackdropCard,
+.homeSectionsContainer .section1 + .verticalSection .overflowBackdropCard {
+    font-size: calc(1em * var(--sf-resume-scale));
+}
+
+/* Letters down the side of a library */
+.alphaPicker {
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+.alphaPickerButton {
+    color: var(--sf-dim);
+    border-radius: 99px;
+}
+
+.alphaPickerButton-selected {
+    color: var(--sf-on-accent);
+    background: var(--sf-accent);
+}
+
+/* Selecting several items at once */
+.itemSelectionPanel {
+    border: 0;
+    border-radius: var(--sf-radius);
+}
+
+.selectionCommandsPanel {
+    border-radius: 99px;
+}

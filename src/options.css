@@ -1,0 +1,30 @@
+/*
+ * Options. Set any of these after the import in Jellyfin's Custom CSS box, for example:
+ *
+ *     @import url("https://cdn.jsdelivr.net/gh/jaydenmistry/superfine@main/superfine.css");
+ *     :root { --sf-accent: #ffd60a; }
+ */
+:root {
+    /* Highlight color, and the text color that sits on top of it */
+    --sf-accent: #fff;
+    --sf-on-accent: #000;
+
+    /* Corner radius of posters and thumbnails */
+    --sf-radius: 12px;
+
+    /* Titles under posters on the home page: none or block. (Library pages follow Jellyfin's own View settings.) */
+    --sf-poster-labels: none;
+
+    /* How much a card grows when you point at it. 1 turns it off */
+    --sf-hover-scale: 1.05;
+
+    /* Size of the Continue Watching and Next Up cards. 1.25 makes them 25% bigger */
+    --sf-resume-scale: 1;
+
+    /* Movie and show pages: left or center */
+    --sf-page-align: left;
+
+    /* Glass behind the nav, menus and round buttons. For solid ones: none, and #1c1c1e */
+    --sf-glass-blur: blur(22px) saturate(1.7);
+    --sf-glass-fill: rgba(34, 34, 38, 0.56);
+}
