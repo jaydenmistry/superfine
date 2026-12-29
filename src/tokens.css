@@ -77,6 +77,11 @@
     --jf-palette-Alert-infoFilledColor: var(--sf-text);
 }
 
+/* Right-to-left languages mirror the movie pages. */
+:root[dir="rtl"] {
+    --sf-page-align: right;
+}
+
 /* No blur for people who have asked their device for less transparency. */
 @media (prefers-reduced-transparency: reduce) {
     :root {

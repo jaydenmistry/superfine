@@ -20,9 +20,17 @@
 
 #loginPage .padded-left {
     width: 100%;
-    max-width: 25rem;
+    max-width: 60rem;
     margin: 0 auto;
     padding: 0 1.25rem !important;
+    box-sizing: border-box;
+}
+
+#loginPage .manualLoginForm,
+#loginPage .readOnlyContent {
+    width: 100%;
+    max-width: 25rem;
+    margin: 0 auto !important;
 }
 
 #loginPage h1.sectionTitle {
@@ -33,14 +41,50 @@
     text-align: center;
 }
 
+/* Who's watching */
+#loginPage #divUsers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0 0 1.5rem;
+}
+
+#loginPage #divUsers .card {
+    width: 9rem !important;
+}
+
+#loginPage #divUsers .cardBox {
+    margin: 0.75rem;
+    background: none;
+}
+
+#loginPage #divUsers .cardBox,
+#loginPage #divUsers .cardScalable,
+#loginPage #divUsers .cardContent,
+#loginPage #divUsers .cardImageContainer,
+#loginPage #divUsers .cardPadder {
+    border-radius: 50% !important;
+}
+
+#loginPage #divUsers .cardScalable {
+    overflow: hidden;
+}
+
+#loginPage #divUsers .cardFooter {
+    padding: 0;
+    background: none;
+}
+
+#loginPage #divUsers .cardText {
+    padding: 0.75rem 0 0;
+    font-size: 1rem;
+    text-align: center !important;
+}
+
 #loginPage .raised {
     margin: 0.625rem 0 0;
     padding: 0.95em 1em;
     font-size: 1rem;
-}
-
-#loginPage .readOnlyContent {
-    margin: 0;
 }
 
 /* Search */
@@ -49,8 +93,12 @@
     margin: 0 auto;
 }
 
-.searchFieldsInner {
-    align-items: center;
+.searchFieldsInner .inputLabel {
+    display: none;
+}
+
+.searchFieldsInner .inputContainer {
+    margin: 0;
 }
 
 .searchFieldsInner > .material-icons,

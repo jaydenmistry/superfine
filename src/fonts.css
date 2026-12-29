@@ -28,3 +28,13 @@
     src: url("fonts/International-Symbols.woff2") format("woff2");
     font-display: block;
 }
+
+/* Subtitles. Jellyfin forces "Segoe UI" for its default subtitle font, so that name points here.
+   Every other choice in its subtitle settings still works. */
+@font-face {
+    font-family: "Segoe UI";
+    src: url("fonts/International.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+    unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2000-206F, U+20AC, U+2122;
+}

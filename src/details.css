@@ -10,6 +10,10 @@
     opacity: 1;
 }
 
+[dir="rtl"] .backgroundContainer.withBackdrop {
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.18) 48%, transparent 70%), linear-gradient(rgba(0, 0, 0, 0.42), transparent 22%, transparent 40%, rgba(0, 0, 0, 0.72) 80%, #000);
+}
+
 .itemBackdrop {
     height: auto;
 }
@@ -111,7 +115,8 @@
 }
 
 .mediaInfoItem {
-    margin: 0 0.875rem 0 0;
+    margin: 0;
+    margin-inline-end: 0.875rem;
     padding: 0;
 }
 

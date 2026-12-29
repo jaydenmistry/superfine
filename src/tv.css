@@ -87,6 +87,10 @@
 }
 
 /* Room for the ring at the edges of rows and grids */
+.layout-tv .verticalSection .sectionTitle {
+    margin-bottom: 0.4rem;
+}
+
 .layout-tv .vertical-wrap,
 .layout-tv .padded-top-focusscale {
     padding-top: 0.75rem;

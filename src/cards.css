@@ -192,6 +192,15 @@
     }
 }
 
+/* Reached with the Tab key: a white ring, with the controls showing */
+.card:has(:focus-visible) .cardScalable {
+    box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--sf-text);
+}
+
+.card:has(:focus-visible) .cardOverlayContainer {
+    opacity: 1;
+}
+
 .cardOverlayContainer > .cardOverlayFab-primary {
     top: auto;
     bottom: 0.625rem;

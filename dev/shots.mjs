@@ -62,7 +62,7 @@ const PAGES = {
     album: { path: details(item('MusicAlbum')), ready: '#childrenContent .listItem' },
     search: { path: 'search?query=the', ready: '.searchResults .card' },
     settings: { path: 'mypreferencesmenu', ready: '#myPreferencesMenuPage .listItem' },
-    display: { path: `mypreferencesdisplay?userId=${user}`, ready: 'main form' },
+    display: { path: `mypreferencesdisplay?userId=${user}`, ready: 'main form, #displayPreferencesPage form' },
     playback: { path: 'mypreferencesplayback', ready: '#languagePreferencesPage' },
     menu: { path: 'home', ready: '#homeTab .card', on: ['desktop', 'phone'], act: async page => { await page.click('.MuiAppBar-root .MuiAvatar-root'); await wait(500); } },
     actions: { path: details(item('Movie', 'Tidewater')), ready: '#itemDetailPage:not(.hide) .btnPlay', act: async page => { await page.run('document.querySelector(".btnMoreCommands").click()'); await wait(500); } },
@@ -113,6 +113,8 @@ async function capture(browser, device, name) {
     const page = await browser.open({ ...screen, origin: BASE, storage: { layout, enableAutoLogin: 'true', jellyfin_credentials: loggedOut ? '{}' : credentials } });
     await page.goto(`${BASE}/web/#/${path}`);
     const found = await page.until(`document.querySelector(${JSON.stringify(ready)}) && document.fonts.status === "loaded"`);
+    // The theme arrives a moment after the page does
+    if (!await page.until('getComputedStyle(document.documentElement).getPropertyValue("--sf-bg")', 8000)) page.problems.push('the theme never loaded');
     await page.idle();
     // An action returns false when the shot has to be taken right away, such as controls that fade out
     if (!act || await act(page) !== false) await page.idle(300, 3000);

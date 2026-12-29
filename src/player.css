@@ -183,15 +183,21 @@
     font-weight: 700;
 }
 
-/* Subtitles. A font picked in Jellyfin's subtitle settings still wins. */
-.htmlvideoplayer::cue {
-    font-family: "International", sans-serif;
-    font-weight: 600;
+/* Subtitles move up while the controls are showing, instead of hiding behind them. */
+.htmlvideoplayer::-webkit-media-text-track-container {
+    transition: transform 0.25s;
 }
 
-.videoSubtitlesInner {
-    font-family: "International", sans-serif;
-    font-weight: 600;
+:root:has(.videoOsdBottom-maincontrols:not(.videoOsdBottom-hidden)) .htmlvideoplayer::-webkit-media-text-track-container {
+    transform: translateY(-6rem);
+}
+
+.videoSubtitles {
+    transition: transform 0.25s;
+}
+
+:root:has(.videoOsdBottom-maincontrols:not(.videoOsdBottom-hidden)) .videoSubtitles {
+    transform: translateY(-6rem);
 }
 
 /* Phones */

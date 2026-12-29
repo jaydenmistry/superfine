@@ -155,7 +155,7 @@ button:focus-visible,
 select:focus-visible,
 [tabindex="0"]:focus-visible,
 .MuiButtonBase-root.Mui-focusVisible {
-    outline: 2px solid var(--sf-text);
+    outline: 2px solid var(--sf-text) !important;
     outline-offset: 2px;
 }
 
