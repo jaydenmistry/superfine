@@ -16,6 +16,7 @@ const DEVICES = {
     desktop: { width: 1440, height: 900, layout: 'modern' },
     phone: { width: 390, height: 844, scale: 2, mobile: true, layout: 'modern',
         userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' },
+    tablet: { width: 1024, height: 768, layout: 'modern' },
     tv: { width: 1920, height: 1080, layout: 'tv', binary: process.env.CHROME_TV,
         userAgent: 'Mozilla/5.0 (SMART-TV; LINUX; Tizen 5.5) AppleWebKit/537.36 (KHTML, like Gecko) Version/5.5 TV Safari/537.36 Chrome/69.0.3497.106' }
 };
@@ -33,6 +34,12 @@ const { Items: people } = await get(`/Persons?searchTerm=${encodeURIComponent('M
 const view = name => views.find(v => v.Name === name).Id;
 const item = (type, name) => items.find(i => i.Type === type && (!name || i.Name === name)).Id;
 const details = id => `details?id=${id}&serverId=${session.ServerId}`;
+
+/** Press the top bar button that carries this icon. */
+const press = async (page, icon) => {
+    await page.run(`document.querySelector('.MuiAppBar-root [data-testid="${icon}"]').closest('button').click()`);
+    await wait(500);
+};
 
 const PAGES = {
     login: { path: 'login', loggedOut: true, ready: '#loginPage:not(.hide)' },
@@ -59,6 +66,33 @@ const PAGES = {
     playback: { path: 'mypreferencesplayback', ready: '#languagePreferencesPage' },
     menu: { path: 'home', ready: '#homeTab .card', on: ['desktop', 'phone'], act: async page => { await page.click('.MuiAppBar-root .MuiAvatar-root'); await wait(500); } },
     actions: { path: details(item('Movie', 'Tidewater')), ready: '#itemDetailPage:not(.hide) .btnPlay', act: async page => { await page.run('document.querySelector(".btnMoreCommands").click()'); await wait(500); } },
+    drawer: { path: 'home', ready: '#homeTab .card', on: ['phone'], act: page => press(page, 'MenuIcon') },
+    filter: { path: `movies?topParentId=${view('Movies')}&collectionType=movies`, ready: '.card', on: ['desktop', 'phone'], act: page => press(page, 'FilterAltIcon') },
+    sort: { path: `movies?topParentId=${view('Movies')}&collectionType=movies`, ready: '.card', on: ['desktop', 'phone'], act: page => press(page, 'SortByAlphaIcon') },
+    view: { path: `movies?topParentId=${view('Movies')}&collectionType=movies`, ready: '.card', on: ['desktop'], act: page => press(page, 'ViewModuleIcon') },
+    'media-info': { path: details(item('Movie', 'Tidewater')), ready: '#itemDetailPage:not(.hide) .btnPlay', on: ['desktop', 'phone'], act: async page => {
+        await page.run('document.querySelector(".btnMoreCommands").click()');
+        await wait(400);
+        await page.run('[...document.querySelectorAll(".actionSheetMenuItem")].find(i => /Media Info/.test(i.innerText)).click()');
+        await wait(600);
+    } },
+    'many-libraries': { path: 'home', ready: '#homeTab .card', on: ['desktop', 'tablet'], act: page => page.run(`(() => {
+        const nav = document.querySelector('.MuiAppBar-root .MuiStack-root');
+        for (const name of ['Kids Movies', 'Documentaries', 'Anime', 'Concerts', 'Audiobooks', 'Home Videos']) { const link = nav.lastElementChild.cloneNode(true); link.lastChild.data = name; nav.append(link); }
+    })()`) },
+    'music-bar': { path: details(item('MusicAlbum')), ready: '#childrenContent .listItem', act: async page => {
+        await page.run('document.querySelector("#itemDetailPage:not(.hide) .btnPlay").click()');
+        await page.until('document.querySelector(".nowPlayingBar:not(.hide)")', 8000);
+        await wait(900);
+        return false;
+    } },
+    queue: { path: details(item('MusicAlbum')), ready: '#childrenContent .listItem', act: async page => {
+        await page.run('document.querySelector("#itemDetailPage:not(.hide) .btnPlay").click()');
+        await page.until('document.querySelector(".nowPlayingBar:not(.hide)")', 8000);
+        await page.run('location.hash = "#/queue"');
+        await wait(1500);
+        return false;
+    } },
     player: { path: details(item('Episode', 'Answering Back')), ready: '#itemDetailPage:not(.hide) .btnPlay', act: async page => {
         await page.run('document.querySelector(".btnPlay").click()');
         await page.until('document.querySelector("video")?.readyState > 2', 12000);

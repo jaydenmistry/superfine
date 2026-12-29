@@ -284,9 +284,9 @@
 }
 
 /* Resume and Next Up cards can be made bigger */
-.homeSectionsContainer .section1 .overflowBackdropCard,
-.homeSectionsContainer .section1 + .verticalSection .overflowBackdropCard {
-    font-size: calc(1em * var(--sf-resume-scale));
+.homeSectionsContainer .overflowBackdropCard[data-positionticks],
+.homeSectionsContainer .overflowBackdropCard[data-type="Episode"] {
+    zoom: var(--sf-resume-scale);
 }
 
 /* Letters down the side of a library */
