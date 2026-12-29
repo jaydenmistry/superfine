@@ -22,7 +22,6 @@
 [data-theme="light"] .backgroundContainer.withBackdrop ~ * .skinHeader,
 [data-theme="light"] .itemBackdrop[style*="url"],
 [data-theme="light"] .itemBackdrop[style*="url"] ~ *,
-[data-theme="light"] #lyricPage,
 [data-theme="light"] #videoOsdPage,
 [data-theme="light"] .osdHeader,
 [data-theme="light"] .upNextContainer,
@@ -37,7 +36,6 @@
 [data-theme="appletv"] .backgroundContainer.withBackdrop ~ * .skinHeader,
 [data-theme="appletv"] .itemBackdrop[style*="url"],
 [data-theme="appletv"] .itemBackdrop[style*="url"] ~ *,
-[data-theme="appletv"] #lyricPage,
 [data-theme="appletv"] #videoOsdPage,
 [data-theme="appletv"] .osdHeader,
 [data-theme="appletv"] .upNextContainer,
@@ -74,6 +72,7 @@
     --c-accent: var(--sf-accent, #fff);
     --c-on-accent: var(--sf-on-accent, #000);
     --c-shadow: rgba(0, 0, 0, 0.75);
+    --c-white-picture: none; /* filter for Jellyfin's few pictures that are drawn in white */
 }
 
 [data-theme="wmc"] {
@@ -140,6 +139,7 @@
     --c-accent: var(--sf-accent, #1d1d1f);
     --c-on-accent: var(--sf-on-accent, #fff);
     --c-shadow: rgba(0, 0, 0, 0.32);
+    --c-white-picture: invert(1);
 }
 
 [data-theme="appletv"] {
@@ -181,7 +181,6 @@
 [data-theme] .itemBackdrop[style*="url"] ~ *,
 [data-theme] .backgroundContainer.withBackdrop ~ * #loginPage,
 [data-theme] #videoOsdPage,
-[data-theme] #lyricPage,
 [data-theme] .osdHeader {
     color: var(--c-text);
     color-scheme: var(--c-scheme);

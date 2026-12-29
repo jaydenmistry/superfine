@@ -95,7 +95,7 @@ The theme builder writes these for you. By hand, add any of them after the impor
 }
 ```
 
-The spoiler guard and faded posters need a browser from 2023 or later, so they do nothing on TVs from before 2024.
+The spoiler guard and faded posters need a recent browser, so they do nothing on TVs from before 2024.
 
 ## If something looks old
 

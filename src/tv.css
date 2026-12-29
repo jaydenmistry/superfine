@@ -367,14 +367,32 @@
     transform: scale(1.6);
 }
 
-/* Lyrics. The current line already stands out, so it does not need the button highlight. */
+/* Lyrics. There is no album art behind them here, so they take the page's own colors. The current line already
+   stands out, so it does not need the button highlight. */
+.layout-tv .lyricsLine {
+    color: var(--c-faint);
+}
+
+.layout-tv .lyricsLine:not(.pastLyric):not(.futureLyric) {
+    color: var(--c-text);
+}
+
 .layout-tv .lyricsLine.show-focus:focus,
 .layout-tv .lyricsLine:focus {
-    color: #fff !important;
+    color: var(--c-text) !important;
     background: transparent !important;
-    box-shadow: -1.25rem 0 0 -1rem #fff;
+    box-shadow: -1.25rem 0 0 -1rem var(--c-text);
 }
 
 .layout-tv .lyricPage {
     padding: 0 14vw;
+}
+
+/* Sign-in page with posters behind it: a solid panel, because glass without blur is hard to read. */
+.layout-tv .backgroundContainer.withBackdrop ~ * #loginPage {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.layout-tv .backgroundContainer.withBackdrop ~ * #loginPage > .padded-left {
+    background: rgba(18, 18, 20, 0.94);
 }

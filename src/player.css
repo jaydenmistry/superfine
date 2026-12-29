@@ -292,6 +292,10 @@
 }
 
 /* Queue and remote control */
+.playlistIndexIndicatorImage {
+    filter: var(--c-white-picture);
+}
+
 .nowPlayingPageImage {
     border-radius: 14px;
 }
