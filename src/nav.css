@@ -31,7 +31,7 @@
 }
 
 /* The links, in one floating pill */
-.MuiToolbar-root:first-child > .MuiStack-root {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root {
     max-width: 100%;
     padding: 4px;
     overflow-x: auto;
@@ -43,7 +43,7 @@
     box-shadow: var(--sf-glass-edge);
 }
 
-.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root {
     flex: none;
     min-width: 0;
     padding: 0.45rem 1.05rem;
@@ -55,35 +55,35 @@
     transition: color 0.2s, background 0.2s;
 }
 
-.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root:hover {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root:hover {
     color: var(--sf-text);
     background: var(--sf-hover);
 }
 
-.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-startIcon {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-startIcon {
     display: none;
 }
 
 /* The first link carries the server's name, which is often all lower case. */
-.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root:first-child {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root:first-child {
     text-transform: capitalize;
 }
 
 /* Current page. Jellyfin marks libraries itself but not Home, so Home lights up when nothing else is. */
-.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-textPrimary,
-.MuiToolbar-root:first-child > .MuiStack-root .MuiButton-textPrimary:hover,
-:root:has(#indexPage:not(.hide)) .MuiToolbar-root:first-child > .MuiStack-root:not(:has(> .MuiButton-textPrimary)) > .MuiButton-root:first-child {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-textPrimary,
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-textPrimary:hover,
+:root:has(#indexPage:not(.hide)) .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root:not(:has(> .MuiButton-textPrimary)) > .MuiButton-root:first-child {
     color: var(--sf-on-accent);
     background: var(--sf-accent);
 }
 
 /* SyncPlay, Cast and Search share a capsule; the profile picture sits next to it. */
-.MuiToolbar-root:first-child > .MuiBox-root {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root {
     flex-grow: 0;
     align-items: center;
 }
 
-.MuiToolbar-root:first-child > .MuiBox-root:not(:last-child) {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:not(:last-child) {
     margin-inline-start: auto;
     padding: 3px;
     background: var(--sf-glass-fill);
@@ -93,13 +93,13 @@
     box-shadow: var(--sf-glass-edge);
 }
 
-.MuiToolbar-root:first-child > .MuiBox-root:not(:last-child) .MuiIconButton-root {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:not(:last-child) .MuiIconButton-root {
     width: 2.375rem;
     height: 2.375rem;
     padding: 0;
 }
 
-.MuiToolbar-root:first-child .MuiSvgIcon-root {
+.MuiAppBar-root > .MuiToolbar-root:first-child .MuiSvgIcon-root {
     font-size: 1.3rem;
 }
 
@@ -107,11 +107,11 @@
     background: var(--sf-hover);
 }
 
-.MuiToolbar-root:first-child > .MuiBox-root:last-child {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child {
     margin-inline-start: 0.625rem;
 }
 
-.MuiToolbar-root:first-child > .MuiBox-root:last-child .MuiIconButton-root {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child .MuiIconButton-root {
     padding: 0;
 }
 
@@ -123,7 +123,7 @@
 }
 
 /* Menu and back buttons, shown on phones and in Jellyfin's apps */
-.MuiToolbar-root:first-child > .MuiIconButton-root {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root {
     width: 2.75rem;
     height: 2.75rem;
     margin: 0;
@@ -134,7 +134,7 @@
     box-shadow: var(--sf-glass-edge);
 }
 
-.MuiToolbar-root:first-child > .MuiIconButton-root + .MuiIconButton-root {
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root + .MuiIconButton-root {
     margin-inline-start: 0.5rem;
 }
 
@@ -227,7 +227,7 @@
     letter-spacing: -0.02em;
 }
 
-.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root {
+.MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root {
     padding: 3px;
     background: var(--sf-glass-fill);
     -webkit-backdrop-filter: var(--sf-glass-blur);
@@ -236,8 +236,8 @@
     box-shadow: var(--sf-glass-edge);
 }
 
-.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiButton-root,
-.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiIconButton-root {
+.MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiButton-root,
+.MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiIconButton-root {
     min-width: 2.375rem;
     height: 2.375rem;
     padding: 0 0.7rem;
@@ -248,10 +248,10 @@
     font-size: 0.9375rem;
 }
 
-.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiButtonBase-root:hover {
+.MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiButtonBase-root:hover {
     background: var(--sf-hover);
 }
 
-.MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .Mui-disabled {
+.MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .Mui-disabled {
     color: var(--sf-faint);
 }

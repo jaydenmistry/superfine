@@ -52,7 +52,7 @@ const PAGES = {
     album: { path: details(item('MusicAlbum')), ready: '#childrenContent .listItem' },
     search: { path: 'search?query=the', ready: '.searchResults .card' },
     settings: { path: 'mypreferencesmenu', ready: '#myPreferencesMenuPage .listItem' },
-    display: { path: 'mypreferencesdisplay', ready: 'main form' },
+    display: { path: `mypreferencesdisplay?userId=${user}`, ready: 'main form' },
     playback: { path: 'mypreferencesplayback', ready: '#languagePreferencesPage' },
     menu: { path: 'home', ready: '#homeTab .card', on: ['desktop', 'phone'], act: async page => { await page.click('.MuiAppBar-root .MuiAvatar-root'); await wait(500); } },
     actions: { path: details(item('Movie', 'Tidewater')), ready: '#itemDetailPage:not(.hide) .btnPlay', act: async page => { await page.run('document.querySelector(".btnMoreCommands").click()'); await wait(500); } },
@@ -60,9 +60,10 @@ const PAGES = {
         await page.run('document.querySelector(".btnPlay").click()');
         await page.until('document.querySelector("video")?.readyState > 2', 12000);
         await wait(700);
-        await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 300, y: 300 });
-        await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 340, y: 320 });
-        await wait(500);
+        for (const x of [200, 240, 300]) await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: x });
+        await page.run('document.dispatchEvent(new PointerEvent("pointermove", { pointerType: "mouse", clientX: 50, clientY: 50, bubbles: true }))');
+        await wait(450);
+        return false;
     } }
 };
 
@@ -76,8 +77,8 @@ async function capture(browser, device, name) {
     await page.goto(`${BASE}/web/#/${path}`);
     const found = await page.until(`document.querySelector(${JSON.stringify(ready)}) && document.fonts.status === "loaded"`);
     await page.idle();
-    if (act) await act(page);
-    await page.idle(300, 3000);
+    // An action returns false when the shot has to be taken right away, such as controls that fade out
+    if (!act || await act(page) !== false) await page.idle(300, 3000);
     await writeFile(new URL(`${device}-${name}.png`, OUT), await page.shot());
     const overflow = await page.run('(() => { const x = scrollX; scrollTo(9999, scrollY); const moved = scrollX - x; scrollTo(x, scrollY); return moved; })()');
     const notes = [...new Set(page.problems)];

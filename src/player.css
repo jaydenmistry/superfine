@@ -182,3 +182,48 @@
     font-size: 1.5rem;
     font-weight: 700;
 }
+
+/* Subtitles. A font picked in Jellyfin's subtitle settings still wins. */
+.htmlvideoplayer::cue {
+    font-family: "International", sans-serif;
+    font-weight: 600;
+}
+
+.videoSubtitlesInner {
+    font-family: "International", sans-serif;
+    font-weight: 600;
+}
+
+/* Phones */
+.layout-mobile .videoOsd-appBar {
+    flex-wrap: nowrap;
+}
+
+.layout-mobile .videoOsd-appBar .MuiTypography-root {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.layout-mobile .videoOsdBottom-maincontrols {
+    padding: 5rem 1rem max(1rem, env(safe-area-inset-bottom));
+}
+
+.layout-mobile .videoOsdBottom .buttons {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+.layout-mobile .videoOsdBottom .paper-icon-button-light {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
+}
+
+.layout-mobile .videoOsdBottom .btnPause {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 0.25rem;
+}

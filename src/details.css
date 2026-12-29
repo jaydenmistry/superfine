@@ -18,7 +18,6 @@
     display: none;
 }
 
-.layout-desktop .noBackdropTransparency .detailPageWrapperContainer,
 .detailPageWrapperContainer {
     background: none;
 }
@@ -57,12 +56,21 @@
     font-size: clamp(2.5rem, 5vw, 4.25rem);
     font-weight: 800;
     letter-spacing: -0.025em;
-    line-height: 1.02;
+    line-height: 1.08;
+}
+
+.nameContainer .itemName,
+.nameContainer .parentName,
+.nameContainer .button-link {
+    margin-right: 0;
+    margin-left: 0;
+    padding: 0;
 }
 
 .nameContainer > h3,
 .nameContainer > h4 {
-    margin: 0.5rem 0 0;
+    margin-top: 0.75rem;
+    margin-bottom: 0;
     font-size: 1.25rem;
     font-weight: 600;
 }
@@ -246,17 +254,18 @@
 
 .layout-desktop .detailSection > .detailSectionContent {
     grid-column: 1;
-    grid-row: 1 / span 2;
-}
-
-.layout-desktop .detailSection > .itemDetailsGroup {
-    grid-column: 2;
     grid-row: 1;
 }
 
 .layout-desktop .detailSection > .trackSelections {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 2;
+    margin-top: 1rem;
+}
+
+.layout-desktop .detailSection > .itemDetailsGroup {
+    grid-column: 2;
+    grid-row: 1 / span 2;
 }
 
 .itemGenres,
@@ -366,7 +375,12 @@
     opacity: 1;
 }
 
-/* Rows further down the page cover the artwork */
+/* Further down, the page turns black so rows stay readable over the artwork. */
+.layout-desktop .noBackdropTransparency .detailPageWrapperContainer,
+.layout-desktop .detailPageWrapperContainer {
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.5) 16rem, #000 32rem);
+}
+
 .detailPageSecondaryContainer {
     position: relative;
     padding-top: 1.5rem;
@@ -412,7 +426,225 @@
     border-radius: 50%;
 }
 
-/* Pages about a person, album, playlist, song or book: the picture sits beside the text */
+/* On desktop the artwork is the picture, so the poster would only repeat it. */
 .layout-desktop .detailImageContainer .card {
     display: none;
+}
+
+/*
+ * Albums, songs, playlists, books and channels, and anything without a backdrop: the picture sits
+ * beside the text instead. Jellyfin does not label the page with its type, but the placeholder icon
+ * inside the picture gives it away.
+ */
+.layout-desktop:not(:has(.backgroundContainer.withBackdrop)) #itemDetailPage,
+.layout-desktop #itemDetailPage:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) {
+    .detailLogo {
+        display: none;
+    }
+
+    .detailPageWrapperContainer {
+        padding-top: 3rem;
+    }
+
+    .detailPagePrimaryContainer {
+        display: grid;
+        grid-template-columns: clamp(14rem, 22vw, 21rem) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: 3.25rem;
+        padding: 0 var(--sf-gutter);
+    }
+
+    .detailImageContainer.hide-mobile {
+        grid-row: 1 / span 2;
+    }
+
+    .detailImageContainer .card {
+        display: block;
+        position: static;
+        float: none;
+        width: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+    }
+
+    .detailImageContainer .cardScalable {
+        box-shadow: var(--sf-lift);
+    }
+
+    .detailRibbon,
+    .detailPagePrimaryContent {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .nameContainer > h1 {
+        display: block;
+        font-size: clamp(2.25rem, 4vw, 3.5rem);
+    }
+
+    .detailSection {
+        display: block;
+    }
+
+    .itemDetailsGroup,
+    .trackSelections {
+        margin-top: 1rem;
+    }
+}
+
+/* An album still gets its artist's backdrop, but only as a hint of color. */
+:root:has(#itemDetailPage:not(.hide) .detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) .backgroundContainer.withBackdrop {
+    background: linear-gradient(rgba(0, 0, 0, 0.72), #000 85%);
+}
+
+/* ---------- Phones ---------- */
+
+.layout-mobile .itemBackdrop {
+    height: 58vh;
+    margin-top: calc(-1 * var(--sf-nav)) !important;
+    background-position: center top;
+}
+
+.layout-mobile .itemBackdrop::before {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), transparent 24%, transparent 48%, rgba(0, 0, 0, 0.7) 82%, #000);
+}
+
+.layout-mobile .itemBackdrop:not([style*="url"]) {
+    height: calc(var(--sf-nav) + 1rem);
+}
+
+.layout-mobile .itemBackdrop:not([style*="url"])::before {
+    display: none;
+}
+
+/* The logo or title overlaps the bottom of the artwork. */
+.layout-mobile .detailLogo {
+    display: block;
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 72vw;
+    height: 6rem;
+    margin: -8.5rem 5% 0;
+    background-position: var(--sf-page-align) bottom;
+}
+
+.layout-mobile .itemBackdrop[style*="url"] ~ .detailLogo.hide + .detailPageWrapperContainer {
+    margin-top: -6rem;
+}
+
+.layout-mobile .detailRibbon {
+    padding: 0 5%;
+    background: none;
+}
+
+.layout-mobile .infoWrapper,
+.layout-mobile [dir] .infoWrapper {
+    padding: 0 !important;
+}
+
+.layout-mobile .detailImageContainer .card {
+    display: none;
+}
+
+.layout-mobile .nameContainer > h1 {
+    font-size: 2.375rem;
+}
+
+.layout-mobile .itemName,
+.layout-mobile .parentName {
+    text-align: var(--sf-page-align);
+}
+
+.layout-mobile .itemMiscInfo {
+    justify-content: var(--sf-page-align);
+    margin-top: 0.75rem !important;
+    font-size: 0.875rem;
+    text-align: var(--sf-page-align);
+}
+
+.layout-mobile .mainDetailButtons {
+    justify-content: space-evenly;
+    margin-top: 1rem;
+    row-gap: 0.875rem;
+}
+
+.layout-mobile .detailButton.btnPlay {
+    flex: 1 0 100%;
+}
+
+.layout-mobile .detailPagePrimaryContent {
+    padding: 1.25rem 5% 0;
+}
+
+/* Description first, then credits and tracks */
+.layout-mobile .detailSection {
+    display: flex;
+    flex-direction: column;
+}
+
+.layout-mobile .detailSection > * {
+    order: 3;
+}
+
+.layout-mobile .detailSectionContent {
+    order: 1;
+}
+
+.layout-mobile .itemDetailsGroup {
+    order: 2;
+    margin-top: 1rem;
+}
+
+.layout-mobile .overview {
+    font-size: 1rem;
+}
+
+.layout-mobile #childrenContent .listItem {
+    padding: 0.625rem 0;
+}
+
+.layout-mobile #childrenContent .listItem-largeImage .listItemImage {
+    width: 8.5rem;
+    height: 4.78rem;
+    margin-inline-end: 0.875rem;
+}
+
+/* People, albums and other pages with a picture instead of a backdrop */
+.layout-mobile .itemBackdrop:not([style*="url"]) ~ .detailPageWrapperContainer .detailImageContainer .card,
+.layout-mobile #itemDetailPage:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) .detailImageContainer .card {
+    display: block;
+    position: static;
+    float: none;
+    width: 58vw;
+    max-width: 18rem;
+    margin: 0 auto 1.25rem;
+    filter: none;
+}
+
+.layout-mobile #itemDetailPage:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) {
+    .itemBackdrop {
+        height: calc(var(--sf-nav) + 1rem);
+        background-image: none !important;
+    }
+
+    .itemBackdrop::before,
+    .detailLogo {
+        display: none;
+    }
+
+    .detailPageWrapperContainer {
+        margin-top: 0 !important;
+    }
+
+    .nameContainer > h1 {
+        display: block;
+    }
+}
+
+/* With a centered picture, the text under it is centered too. */
+.layout-mobile .itemBackdrop:not([style*="url"]) ~ .detailPageWrapperContainer,
+.layout-mobile #itemDetailPage:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) {
+    --sf-page-align: center;
 }

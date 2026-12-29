@@ -1,1 +1,286 @@
-/* The TV layout, for LG and Samsung TVs */
+/*
+ * The TV layout, for LG and Samsung TVs. Jellyfin always gives TVs this older layout, even on version 12.
+ *
+ * It has to work in Chromium 69 (2020 Samsung TVs), so this file avoids newer CSS. That includes gap in
+ * flexbox, clamp(), :has() and backdrop blur; scripts/build.mjs stops the build if any slips in.
+ * Everything here is made to be read from a couch and moved through with a remote: larger text, no
+ * blur, and one unmistakable white highlight on whatever is selected.
+ */
+
+.layout-tv {
+    --sf-nav: 5rem;
+    --sf-hover-scale: 1;
+    --sf-glass-blur: none;
+    --sf-glass-fill: #1c1c1e;
+    --sf-dim: rgba(235, 235, 245, 0.7);
+    font-size: 140%;
+    /* This browser does not pick the right cut of the font by itself. */
+    font-variation-settings: "opsz" 18;
+}
+
+.layout-tv h1,
+.layout-tv h2,
+.layout-tv .sectionTitle {
+    font-variation-settings: "opsz" 28;
+}
+
+/* Selection: white, with black text */
+.layout-tv .emby-button.show-focus:focus,
+.layout-tv .paper-icon-button-light.show-focus:focus,
+.layout-tv .emby-tab-button.show-focus:focus,
+.layout-tv .raised:focus,
+.layout-tv .listItem:focus,
+.layout-tv .actionSheetMenuItem:focus,
+.layout-tv .navMenuOption:focus,
+.layout-tv .alphaPickerButton-tv:focus,
+.layout-tv .emby-button.show-focus:focus .listItem,
+.layout-tv .emby-button.show-focus:focus .listItemIcon {
+    color: #000 !important;
+    background: #fff !important;
+    outline: none;
+}
+
+.layout-tv .listItem:focus .secondary,
+.layout-tv .listItem:focus .listItemBodyText,
+.layout-tv .listItem:focus .mediaInfoItem,
+.layout-tv .listItem:focus .starIcon,
+.layout-tv .actionSheetMenuItem:focus .listItemIcon,
+.layout-tv .actionSheetMenuItem:focus .actionSheetItemText {
+    color: inherit;
+}
+
+.layout-tv .listItem:focus .secondary {
+    opacity: 0.7;
+}
+
+.layout-tv .emby-select-withcolor:focus,
+.layout-tv .emby-input:focus,
+.layout-tv .emby-textarea:focus {
+    box-shadow: 0 0 0 0.2rem #fff;
+    transform: none;
+}
+
+.layout-tv .emby-checkbox:focus + span + .checkboxOutline {
+    box-shadow: 0 0 0 0.2rem #fff;
+}
+
+/* Cards: a white ring with a thin gap, and a small step forward */
+.layout-tv .card.show-focus:not(.show-animation) .cardBox {
+    margin: 0.65em;
+}
+
+.layout-tv .card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable,
+.layout-tv .card.show-focus:not(.show-animation) .cardBox.visualCardBox {
+    border: 0;
+    border-radius: var(--sf-radius);
+    transition: none;
+}
+
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable,
+.layout-tv .card:focus .cardBox.visualCardBox {
+    box-shadow: 0 0 0 0.15rem #000, 0 0 0 0.375rem #fff;
+    transform: scale(1.05);
+}
+
+.layout-tv .personCard .cardBox:not(.visualCardBox) .cardScalable {
+    border-radius: 50% !important;
+}
+
+.layout-tv .cardText-first {
+    padding-top: 0.9em;
+}
+
+.layout-tv .cardText,
+.layout-tv .cardText-first {
+    font-size: 0.875rem;
+}
+
+/* Top bar */
+.layout-tv .skinHeader {
+    color: #fff;
+    background: transparent;
+}
+
+.layout-tv .headerTop {
+    padding: 1rem 0;
+}
+
+.layout-tv .headerButton {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 0.25rem;
+    padding: 0;
+}
+
+.layout-tv .pageTitle {
+    margin: 0 0 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.layout-tv .pageTitleWithDefaultLogo {
+    margin: 0;
+}
+
+.layout-tv .headerClock,
+.layout-tv .currentTimeText {
+    font-feature-settings: "tnum";
+}
+
+.layout-tv .emby-tab-button {
+    height: auto;
+    margin: 0 0.15rem;
+    padding: 0.5rem 1.1rem;
+    color: rgba(255, 255, 255, 0.72);
+    border-radius: 99px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.layout-tv .emby-tab-button-active {
+    color: #fff;
+    background: rgba(118, 118, 128, 0.36);
+}
+
+.layout-tv .alphaPicker {
+    font-size: 0.8125rem;
+}
+
+/* Movie and show pages: poster on the left, everything else beside it */
+.layout-tv .detailLogo {
+    display: none !important;
+}
+
+.layout-tv .detailLogo:not(.hide) + .detailPageWrapperContainer .nameContainer > h1 {
+    display: block;
+}
+
+.layout-tv .nameContainer > h1 {
+    font-size: 2.75rem;
+}
+
+.layout-tv .detailPageWrapperContainer {
+    padding-top: 1.5rem;
+}
+
+.layout-tv .backgroundContainer.withBackdrop {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.62)), linear-gradient(transparent 40%, #000);
+}
+
+.layout-tv .detailImageContainer .card {
+    display: block;
+}
+
+.layout-tv [dir] .detailRibbon {
+    background: none;
+}
+
+.layout-tv .itemMiscInfo {
+    font-size: 1rem;
+}
+
+.layout-tv .mainDetailButtons {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1rem;
+}
+
+/* Margins, because this browser ignores gap here */
+.layout-tv .detailButton {
+    width: 3.125rem;
+    height: 3.125rem;
+    margin: 0 0.625rem 0.625rem 0 !important;
+}
+
+.layout-tv .detailButton.btnPlay {
+    width: auto;
+    background: #2c2c2e;
+    color: #fff;
+}
+
+.layout-tv .detailButton.btnPlay::after {
+    margin-left: 0.375rem;
+}
+
+.layout-tv .detailButton:focus {
+    transform: none;
+}
+
+.layout-tv .detailsGroupItem .label,
+.layout-tv .trackSelections .selectContainer .selectLabel {
+    flex: 0 0 7rem;
+}
+
+.layout-tv .detailSection {
+    display: flex;
+    flex-direction: column;
+}
+
+.layout-tv .detailSection > * {
+    order: 3;
+}
+
+.layout-tv .detailSectionContent {
+    order: 1;
+}
+
+.layout-tv .trackSelections {
+    order: 2;
+    margin-top: 1rem;
+}
+
+.layout-tv .overview {
+    font-size: 1.0625rem;
+}
+
+.layout-tv #childrenContent .listItem-largeImage .listItemImage {
+    width: 14rem !important;
+    height: 7.875rem !important;
+    margin: 0 1.25rem 0 0 !important;
+    padding: 0 !important;
+}
+
+/* Menus and dialogs: solid, because there is no blur to keep them readable */
+.layout-tv .actionSheet {
+    background: #1c1c1e !important;
+}
+
+.layout-tv .actionSheetMenuItem {
+    min-height: 3rem;
+    padding: 0 1rem;
+    font-size: 1rem;
+}
+
+.layout-tv .actionsheetMenuItemIcon {
+    margin-right: 1rem;
+}
+
+/* Settings */
+.layout-tv #myPreferencesMenuPage .listItem:focus,
+.layout-tv #myPreferencesMenuPage .emby-button.show-focus:focus {
+    border-radius: 12px;
+}
+
+/* Player: only the selected control is filled in */
+.layout-tv .videoOsdBottom .paper-icon-button-light {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.25rem;
+}
+
+.layout-tv .videoOsdBottom .btnPause {
+    width: 3.75rem;
+    height: 3.75rem;
+    color: #fff;
+    background: transparent;
+    font-size: 1.5rem;
+}
+
+.layout-tv .osdTimeText,
+.layout-tv .startTimeText,
+.layout-tv .endTimeText {
+    font-size: 1rem;
+}
+
+.layout-tv .mdl-slider.show-focus:focus::-webkit-slider-thumb {
+    transform: scale(1.6);
+}

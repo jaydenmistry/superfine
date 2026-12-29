@@ -49,6 +49,10 @@
     margin: 0 auto;
 }
 
+.searchFieldsInner {
+    align-items: center;
+}
+
 .searchFieldsInner > .material-icons,
 .searchfields-icon {
     color: var(--sf-dim);

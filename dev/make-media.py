@@ -49,6 +49,8 @@ MOVIES = [
     ("Deep Field", 2020, "medusa", 0.62, True, 92, 8.1, 95, "PG", ["Documentary"], True,
      "What happens when you point the most expensive camera ever built at nothing."),
 ]
+TAGLINES = {"Tidewater": "Two pilots. One logbook.", "Vega Nine": "Someone kept the lights on.", "Red Meridian": "The line has moved.",
+            "Moon Jelly": "Small life. Big dark.", "Cold Harvest": "Bring them in before nightfall."}
 CAST = [("Mara Ellison", "Ines"), ("Theo Okafor", "Captain Bright"), ("June Halvorsen", "Dr. Vale"),
         ("Rafael Quist", "Sam"), ("Priya Nadar", "The Operator"), ("Owen Tate", "Marshal Reed"),
         ("Lena Marsh", "Aunt Cora"), ("Kit Yamada", "Finch")]
@@ -140,7 +142,7 @@ for title, year, art, hue, mirror, minutes, rating, critics, cert, genres, has_l
     landscape(image, title, folder / "landscape.jpg")
     if has_logo:
         logo(title, folder / "logo.png")
-    nfo(folder / "movie.nfo", "movie", title=title, year=year, plot=plot, tagline=plot.split(".")[0].split(",")[0] + ".",
+    nfo(folder / "movie.nfo", "movie", title=title, year=year, plot=plot, tagline=TAGLINES.get(title, ""),
         rating=rating, criticrating=critics, mpaa=cert, genre=genres, studio=["Lantern House"], premiered=f"{year}-10-0{len(title) % 9 + 1}")
     (folder / "minutes.txt").write_text(str(minutes))
     subtitles(folder / f"{title} ({year}).en.srt")

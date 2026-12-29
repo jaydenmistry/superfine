@@ -7,7 +7,9 @@ body {
     font-feature-settings: "kern", "liga", "calt";
 }
 
-html {
+html,
+.layout-desktop,
+.layout-mobile {
     font-size: 100%;
     color: var(--sf-text);
 }
@@ -304,7 +306,7 @@ progress::-moz-progress-bar {
     -webkit-backdrop-filter: blur(40px) saturate(1.8);
     backdrop-filter: blur(40px) saturate(1.8);
     border: 0;
-    border-radius: 16px;
+    border-radius: 16px !important;
     box-shadow: var(--sf-glass-edge), 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
 }
 

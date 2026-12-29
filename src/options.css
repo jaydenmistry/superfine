@@ -15,6 +15,9 @@
     /* Titles under posters on the home page: none or block. (Library pages follow Jellyfin's own View settings.) */
     --sf-poster-labels: none;
 
+    /* Extra buttons on cards (watched, favorite, and play on phones): none or inline-flex */
+    --sf-card-buttons: none;
+
     /* How much a card grows when you point at it. 1 turns it off */
     --sf-hover-scale: 1.05;
 

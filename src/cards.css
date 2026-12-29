@@ -15,8 +15,9 @@
 }
 
 .sectionTitleTextButton > .material-icons {
-    color: var(--sf-faint);
-    font-size: 0.8em;
+    margin-inline-start: 0.15em;
+    color: var(--sf-dim);
+    font-size: 0.75em;
 }
 
 .homePage .verticalSection {
@@ -233,12 +234,25 @@
     font-size: 1.3em;
 }
 
-/* Watched and Favorite are in the "..." menu, so they stay out of the artwork's way. */
-.cardOverlayButton-br > .cardOverlayButton:not(:last-child) {
-    display: none;
+/* Watched and Favorite are in the "..." menu, so they stay out of the artwork's way. On phones the
+   same goes for the small play button: tapping opens the page, holding opens the menu. */
+.cardOverlayButton-br > .cardOverlayButton:not(:last-child),
+.layout-mobile .cardOverlayButton-br {
+    display: var(--sf-card-buttons);
+}
+
+/* The controls sit above the progress bar when there is one. */
+.card:has(.itemProgressBar, .itemLinearProgress) .cardOverlayFab-primary,
+.card:has(.itemProgressBar, .itemLinearProgress) .cardOverlayButton-br {
+    bottom: 1.5rem;
 }
 
 /* Cast photos are round */
+.personCard {
+    --jf-card-borderRadius: 50%;
+}
+
+.personCard .cardBox:not(.visualCardBox) .cardPadder,
 .personCard .cardScalable,
 .personCard .cardImageContainer,
 .personCard .cardPadder,
