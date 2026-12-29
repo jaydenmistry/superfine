@@ -50,7 +50,7 @@ export const PAGES = {
     'movie-more': { path: details(item('Movie', 'Tidewater')), ready: '#itemDetailPage:not(.hide) .btnPlay', act: page => page.run('window.scrollTo(0, 700)') },
     show: { path: details(item('Series')), ready: '#itemDetailPage:not(.hide) .btnPlay' },
     season: { path: details(item('Season', 'Season 2')), ready: '#childrenContent .listItem, #childrenContent .card' },
-    'season-1': { path: details(item('Season', 'Season 1')), ready: '#childrenContent .listItem', act: page => page.run('scrollTo(0, 380)') },
+    'season-list': { path: details(item('Season', 'Season 2')), ready: '#childrenContent .listItem', act: page => page.run('scrollTo(0, innerWidth < 600 ? 520 : 380)') },
     artwork: { path: details(item('Movie', 'Vega Nine')), ready: '#itemDetailPage:not(.hide) .btnPlay', on: ['tv', 'tv-new'], settings: { enableBackdrops: 'true' } },
     'artwork-show': { path: details(item('Series')), ready: '#itemDetailPage:not(.hide) .btnPlay', on: ['tv', 'tv-new'], settings: { enableBackdrops: 'true' } },
     lyrics: { path: details(item('MusicAlbum')), ready: '#childrenContent .listItem', act: async page => {
@@ -61,6 +61,7 @@ export const PAGES = {
         await wait(700);
         return false;
     } },
+    'episode-new': { path: details(item('Episode', 'Blue Hour')), ready: '#itemDetailPage:not(.hide) .btnPlay' },
     episode: { path: details(item('Episode', 'Answering Back')), ready: '#itemDetailPage:not(.hide) .btnPlay' },
     person: { path: details(people[0].Id), ready: '#itemDetailPage:not(.hide) .card' },
     artist: { path: details(item('MusicArtist', 'Night Ferry')), ready: '#itemDetailPage:not(.hide) .card' },

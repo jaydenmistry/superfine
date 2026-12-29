@@ -1,13 +1,14 @@
 /*
  * Spoiler guard (--sf-spoiler-guard): pictures and descriptions of episodes you have not started stay blurred.
  * Pointing at one shows it. On a phone, open the episode and tap its description.
+ * The check mark on the picture is what says "watched": it is the one sign that every screen size has.
  */
-.listItem[data-type="Episode"]:has(.playstatebutton-icon-unplayed):not([data-positionticks]) .listItemImage {
+.listItem[data-type="Episode"]:not([data-positionticks]):not(:has(.playedIndicator)) .listItemImage {
     position: relative;
     overflow: hidden;
 }
 
-.listItem[data-type="Episode"]:has(.playstatebutton-icon-unplayed):not([data-positionticks]) .listItemImage::after {
+.listItem[data-type="Episode"]:not([data-positionticks]):not(:has(.playedIndicator)) .listItemImage::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -21,8 +22,8 @@
     z-index: 1;
 }
 
-.listItem[data-type="Episode"]:has(.playstatebutton-icon-unplayed):not([data-positionticks]) .listItem-overview,
-.listItem[data-type="Episode"]:has(.playstatebutton-icon-unplayed):not([data-positionticks]) .listItem-bottomoverview {
+.listItem[data-type="Episode"]:not([data-positionticks]):not(:has(.playedIndicator)) .listItem-overview,
+.listItem[data-type="Episode"]:not([data-positionticks]):not(:has(.playedIndicator)) .listItem-bottomoverview {
     filter: var(--sf-spoiler-guard);
     transition: filter 0.3s;
 }

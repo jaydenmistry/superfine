@@ -1,6 +1,6 @@
 # Superfine
 
-A cinematic, all-black theme for Jellyfin 12. Artwork fills the page, white is the only accent, and glass appears only on controls that float over a picture.
+A cinematic theme for Jellyfin 12. Artwork fills the page, the interface stays out of its way, and glass appears only on controls that float over a picture.
 
 ![Home page](docs/home.webp)
 
@@ -16,42 +16,86 @@ Save, then refresh. If you once picked a **Legacy** display mode on a device, se
 
 To try it for yourself first, paste the same line into **Settings > Display > Custom CSS code** instead. That only affects the browser you are using.
 
-## What it covers
+## Make it yours
 
-| | |
+**[Open the theme builder](https://jaydenmistry.github.io/superfine/)** to change colors, sizes and what is shown, see it on real Jellyfin pages, and copy the finished CSS.
+
+[![Theme builder](docs/builder.webp)](https://jaydenmistry.github.io/superfine/)
+
+### Colors
+
+Everyone on your server can pick their own in **Settings > Display > Theme**. No CSS needed.
+
+| Theme in Jellyfin | Superfine color |
 |---|---|
-| Works with | Jellyfin 12, in its default (Modern) layout |
-| Phones and tablets | Yes, in the browser and in Jellyfin's Android and iOS apps |
-| LG and Samsung TVs | Yes. The TV layout is tested in Chromium 69, the browser inside Samsung TVs from 2020 |
-| Not affected | Apps with their own interface (Android TV, Apple TV, Roku, Swiftfin) and the admin dashboard, because Jellyfin does not load custom CSS there |
+| Dark | Black (the default) |
+| WMC | Charcoal |
+| Blue Radiance | Deep blue |
+| Purple Haze | Plum |
+| Light | Light |
+| Apple TV | Silver |
+
+![The six colors](docs/colors.webp)
+
+## What it does
 
 ![Show page](docs/show.webp)
 
-<p>
-  <img src="docs/phone-home.webp" width="24%" alt="Home page on a phone">
-  <img src="docs/phone-show.webp" width="24%" alt="Show page on a phone">
-  <img src="docs/phone-library.webp" width="24%" alt="Library on a phone">
-  <img src="docs/phone-album.webp" width="24%" alt="Album on a phone">
-</p>
+| | |
+|---|---|
+| **Lyrics** in large type, over the album's own colors<br><br><img src="docs/lyrics.webp" alt="Lyrics page"> | **Spoiler guard** blurs episodes you have not started until you point at them (off by default)<br><br><img src="docs/spoilers.webp" alt="Episode list with later episodes blurred"> |
+| **Your posters behind the sign-in page**, once you turn on **Dashboard > Branding > Enable the splash screen image**<br><br><img src="docs/login.webp" alt="Sign-in page"> | **Full-screen artwork on TVs**, once you turn on **Settings > Display > Backdrops** on the TV<br><br><img src="docs/tv.webp" alt="Movie page on a TV"> |
+
+It also draws its own pictures for your libraries, matches Jellyfin's icons and subtitles to the rest of the interface, and works with a keyboard and with right-to-left languages.
+
+![On a phone](docs/phone.webp)
+
+### Where it works
+
+| | |
+|---|---|
+| Jellyfin 12, in its default (Modern) layout | Yes |
+| Phones and tablets | Yes, in the browser and in Jellyfin's Android and iOS apps |
+| LG and Samsung TVs | Yes. The TV layout is tested in Chromium 69, the browser inside Samsung TVs from 2020 |
+| Apps with their own interface: Android TV, Apple TV, Roku, Swiftfin | No, they do not load custom CSS |
+| The admin dashboard | No, Jellyfin does not load custom CSS there |
 
 ## Options
 
-Add any of these after the import:
+The theme builder writes these for you. By hand, add any of them after the import:
 
 ```css
 :root {
-    --sf-accent: #fff;            /* highlight color */
-    --sf-on-accent: #000;         /* text on the highlight color */
-    --sf-radius: 12px;            /* corners of posters and thumbnails */
-    --sf-poster-labels: none;     /* block: show titles under posters on the home page */
-    --sf-card-buttons: none;      /* inline-flex: show watched and favorite buttons on cards */
-    --sf-hover-scale: 1.05;       /* 1: cards stay still when you point at them */
-    --sf-resume-scale: 1;         /* 1.25: bigger Continue Watching and Next Up cards */
-    --sf-page-align: left;        /* center: centered titles and buttons on movie pages */
-    --sf-glass-blur: blur(22px) saturate(1.7);   /* none: no blur */
-    --sf-glass-fill: rgba(34, 34, 38, 0.56);     /* #1c1c1e: solid instead of glass */
+    /* Look */
+    --sf-accent: #0a84ff;           /* highlight color */
+    --sf-on-accent: #fff;           /* text on the highlight color */
+    --sf-radius: 12px;              /* corners of posters and thumbnails */
+    --sf-poster-size: 1;            /* 1.25: 25% bigger posters */
+    --sf-resume-scale: 1;           /* 1.25: bigger Continue Watching and Next Up */
+    --sf-hover-scale: 1.05;         /* 1: posters stay still when you point at them */
+    --sf-page-align: left;          /* center: centered titles and buttons on movie pages */
+    --sf-glass-blur: blur(22px) saturate(1.7);   /* none: no blur behind glass */
+    --sf-library-tiles: block;      /* none: Jellyfin's library pictures, or the ones you uploaded */
+    --sf-music-art: block;          /* none: plain background behind lyrics */
+
+    /* Watching */
+    --sf-spoiler-guard: none;       /* blur(14px): hide episodes you have not started */
+    --sf-watched-opacity: 1;        /* 0.4: fade posters of things you have watched */
+
+    /* Show or hide. none hides any of these */
+    --sf-poster-labels: none;       /* block: titles under posters on the home page */
+    --sf-card-buttons: none;        /* inline-flex: watched and favorite on posters, and play on phones */
+    --sf-syncplay-button: inline-flex;
+    --sf-cast-button: inline-flex;
+    --sf-favorites-link: inline-flex;
+    --sf-star-rating: inline-flex;
+    --sf-critic-rating: flex;
+    --sf-ends-at: block;
+    --sf-external-links: block;     /* IMDb and other links on movie pages */
 }
 ```
+
+The spoiler guard and faded posters need a browser from 2023 or later, so they do nothing on TVs from before 2024.
 
 ## If something looks old
 
@@ -64,14 +108,15 @@ npm install
 npm run watch                          # rebuilds superfine.css when src/ changes
 dev/start.sh path/to/SF-Pro.ttf        # test server with a made-up library, at http://127.0.0.1:8097 (dev / dev)
 CHROME=/path/to/chrome npm run shots   # screenshots of every page, on every screen size
+CHROME=/path/to/chrome npm run snapshot   # refresh the pages in the theme builder's preview
 ```
 
 The test server needs Docker and [uv](https://docs.astral.sh/uv/). Your working copy is mounted inside it, so rebuilding and refreshing is enough to see a change.
 
-The TV layout has to work in Chromium 69, which is what a 2020 Samsung TV runs. The build stops if `src/tv.css` uses CSS that browser does not support. Set `CHROME_TV` to a Chromium 69 binary to test it for real.
+The TV layout has to work in Chromium 69, so the build stops if `src/tv.css` uses CSS that browser does not support. Set `CHROME_TV` to a Chromium 69 binary to test it for real.
 
 ## Credits and license
 
-Superfine started from [ElegantFin](https://github.com/lscambo13/ElegantFin) by lscambo13 and is released under the same license, the [GNU GPL version 2](LICENSE).
+Superfine started from [ElegantFin](https://github.com/lscambo13/ElegantFin) by lscambo13 and is released under the same license, the [GNU GPL version 2](LICENSE). The pages in `builder/preview/` are captured from [Jellyfin Web](https://github.com/jellyfin/jellyfin-web), which uses that license too.
 
-The files in `fonts/` are not covered by that license. They belong to their original owner, whose copyright and license notices are inside each file. The posters and artwork in the screenshots are made up for this project.
+The files in `fonts/` are not covered by it. They belong to their original owner, whose copyright and license notices are inside each file. All artwork, including the movies and shows in the pictures, was made up for this project.
