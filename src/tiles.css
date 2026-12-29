@@ -1,0 +1,112 @@
+/*
+ * Library tiles on the home page: Superfine's own pictures, with the library's name set in the theme's font.
+ * --sf-library-tiles: none goes back to the pictures Jellyfin makes, or your own if you have uploaded some.
+ */
+.homeSectionsContainer .card[data-collectiontype] .cardBox {
+    position: relative;
+}
+
+.homeSectionsContainer .card[data-collectiontype] .cardScalable::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: var(--sf-library-tiles);
+    background-color: #0c101e;
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/other.webp");
+    background-position: center;
+    background-size: cover;
+    border-radius: var(--sf-radius);
+    pointer-events: none;
+}
+
+.homeSectionsContainer .card[data-collectiontype="movies"] .cardScalable::after,
+.homeSectionsContainer .card[data-collectiontype="trailers"] .cardScalable::after {
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/movies.webp");
+}
+
+.homeSectionsContainer .card[data-collectiontype="tvshows"] .cardScalable::after {
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/tvshows.webp");
+}
+
+.homeSectionsContainer .card[data-collectiontype="music"] .cardScalable::after {
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/music.webp");
+}
+
+.homeSectionsContainer .card[data-collectiontype="musicvideos"] .cardScalable::after {
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/musicvideos.webp");
+}
+
+.homeSectionsContainer .card[data-collectiontype="books"] .cardScalable::after {
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/books.webp");
+}
+
+.homeSectionsContainer .card[data-collectiontype="homevideos"] .cardScalable::after,
+.homeSectionsContainer .card[data-collectiontype="photos"] .cardScalable::after {
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/homevideos.webp");
+}
+
+.homeSectionsContainer .card[data-collectiontype="livetv"] .cardScalable::after {
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/livetv.webp");
+}
+
+.homeSectionsContainer .card[data-collectiontype="boxsets"] .cardScalable::after {
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/boxsets.webp");
+}
+
+.homeSectionsContainer .card[data-collectiontype="playlists"] .cardScalable::after {
+    background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/playlists.webp");
+}
+
+.homeSectionsContainer .card[data-collectiontype] .cardOverlayContainer {
+    z-index: 1;
+}
+
+/* The name moves from below the tile onto it. */
+.homeSectionsContainer .card[data-collectiontype] .cardText {
+    position: absolute;
+    right: 3.25rem;
+    bottom: 0.875rem;
+    left: 1.125rem;
+    z-index: 1;
+    display: var(--sf-library-tiles);
+    padding: 0;
+    color: #fff;
+    font-size: 1.625rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    pointer-events: none;
+}
+
+.homeSectionsContainer .card[data-collectiontype] .cardText > .textActionButton {
+    color: #fff;
+    font-weight: 800;
+}
+
+.layout-mobile .homeSectionsContainer .card[data-collectiontype] .cardText {
+    bottom: 0.625rem;
+    left: 0.875rem;
+    font-size: 1.375rem;
+}
+
+/* The small play button would sit on top of the name. Opening the library is what these are for. */
+.homeSectionsContainer .card[data-collectiontype] .cardOverlayFab-primary {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .layout-desktop .homeSectionsContainer .card[data-collectiontype]:hover .cardScalable {
+        transform: none;
+    }
+
+    .layout-desktop .homeSectionsContainer .card[data-collectiontype] .cardBox {
+        transition: transform 0.35s var(--sf-ease);
+    }
+
+    .layout-desktop .homeSectionsContainer .card[data-collectiontype]:hover .cardBox {
+        transform: scale(var(--sf-hover-scale));
+    }
+}

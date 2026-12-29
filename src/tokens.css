@@ -1,80 +1,164 @@
-/* The palette, type and spacing everything else is built from, mapped onto Jellyfin's own variables. */
-:root {
-    --sf-bg: #000;
-    --sf-raised: #1c1c1e;
-    --sf-field: #2c2c2e;
-    --sf-text: #fff;
-    --sf-dim: rgba(235, 235, 245, 0.62);
-    --sf-faint: rgba(235, 235, 245, 0.32);
-    --sf-line: rgba(255, 255, 255, 0.1);
-    --sf-hover: rgba(255, 255, 255, 0.1);
-    --sf-press: rgba(255, 255, 255, 0.18);
-    --sf-danger: #ff453a;
+/*
+ * Colors. Everything else in the theme is written in terms of these.
+ *
+ * Each person picks their own set with Jellyfin's Theme menu, in Settings > Display:
+ *
+ *     Dark            black (the default)
+ *     WMC             charcoal
+ *     Blue Radiance   deep blue
+ *     Purple Haze     plum
+ *     Light           light
+ *     Apple TV        silver
+ *
+ * Artwork, logos and video are made for dark surroundings. So in the two light themes, the player,
+ * the sign-in page, controls on posters and any movie page with artwork keep the black set. They are
+ * listed below :root.
+ */
+:root,
+[data-theme="light"] .backgroundContainer.withBackdrop,
+[data-theme="light"] .backgroundContainer.withBackdrop ~ * #itemDetailPage,
+[data-theme="light"] .backgroundContainer.withBackdrop ~ * #loginPage,
+[data-theme="light"] .backgroundContainer.withBackdrop ~ * .MuiAppBar-root,
+[data-theme="light"] .backgroundContainer.withBackdrop ~ * .skinHeader,
+[data-theme="light"] .itemBackdrop[style*="url"],
+[data-theme="light"] .itemBackdrop[style*="url"] ~ *,
+[data-theme="light"] #lyricPage,
+[data-theme="light"] #videoOsdPage,
+[data-theme="light"] .osdHeader,
+[data-theme="light"] .upNextContainer,
+[data-theme="light"] .cardOverlayContainer,
+[data-theme="light"] .cardIndicators,
+[data-theme="light"] .innerCardFooter,
+[data-theme="light"] .itemLinearProgress,
+[data-theme="appletv"] .backgroundContainer.withBackdrop,
+[data-theme="appletv"] .backgroundContainer.withBackdrop ~ * #itemDetailPage,
+[data-theme="appletv"] .backgroundContainer.withBackdrop ~ * #loginPage,
+[data-theme="appletv"] .backgroundContainer.withBackdrop ~ * .MuiAppBar-root,
+[data-theme="appletv"] .backgroundContainer.withBackdrop ~ * .skinHeader,
+[data-theme="appletv"] .itemBackdrop[style*="url"],
+[data-theme="appletv"] .itemBackdrop[style*="url"] ~ *,
+[data-theme="appletv"] #lyricPage,
+[data-theme="appletv"] #videoOsdPage,
+[data-theme="appletv"] .osdHeader,
+[data-theme="appletv"] .upNextContainer,
+[data-theme="appletv"] .cardOverlayContainer,
+[data-theme="appletv"] .cardIndicators,
+[data-theme="appletv"] .innerCardFooter,
+[data-theme="appletv"] .itemLinearProgress {
+    --c-scheme: dark;
 
-    --sf-gutter: 3.3%;
-    --sf-nav: 4.25rem;
-    --sf-glass-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.34), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
-    --sf-lift: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.75);
-    --sf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --sf-font: "International", -apple-system, "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", system-ui, sans-serif;
+    /* Surfaces, from the page up. -rgb is the same color for fades, -channel is the form MUI wants. */
+    --c-bg: #000;
+    --c-bg-rgb: 0, 0, 0;
+    --c-bg-channel: 0 0 0;
+    --c-raised: #1c1c1e;
+    --c-raised-channel: 28 28 30;
+    --c-field: #2c2c2e;
+    --c-field-hover: #3a3a3c;
+    --c-menu: var(--sf-menu-fill, rgba(37, 37, 40, 0.82));
+    --c-glass: var(--sf-glass-fill, rgba(34, 34, 38, 0.56));
+    --c-glass-hover: rgba(90, 90, 96, 0.6);
+    --c-glass-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.34), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+
+    /* Text and the tints made from it */
+    --c-text: #fff;
+    --c-ink-channel: 255 255 255;
+    --c-body: rgba(255, 255, 255, 0.8);
+    --c-dim: rgba(235, 235, 245, 0.62);
+    --c-faint: rgba(235, 235, 245, 0.32);
+    --c-line: rgba(255, 255, 255, 0.1);
+    --c-hover: rgba(255, 255, 255, 0.1);
+    --c-press: rgba(255, 255, 255, 0.18);
+    --c-track: rgba(255, 255, 255, 0.3);
+
+    --c-accent: var(--sf-accent, #fff);
+    --c-on-accent: var(--sf-on-accent, #000);
+    --c-shadow: rgba(0, 0, 0, 0.75);
 }
 
-/* Black only: this wins over whichever built-in theme a user has picked. */
-:root,
-:root[data-theme] {
-    color-scheme: dark;
+[data-theme="wmc"] {
+    --c-bg: #161719;
+    --c-bg-rgb: 22, 23, 25;
+    --c-bg-channel: 22 23 25;
+    --c-raised: #232528;
+    --c-raised-channel: 35 37 40;
+    --c-field: #313438;
+    --c-field-hover: #3e4146;
+    --c-menu: var(--sf-menu-fill, rgba(46, 48, 52, 0.84));
+    --c-glass: var(--sf-glass-fill, rgba(50, 52, 57, 0.6));
+}
 
-    --jf-card-borderRadius: var(--sf-radius);
+[data-theme="blueradiance"] {
+    --c-bg: #060b1c;
+    --c-bg-rgb: 6, 11, 28;
+    --c-bg-channel: 6 11 28;
+    --c-raised: #111a35;
+    --c-raised-channel: 17 26 53;
+    --c-field: #1d294c;
+    --c-field-hover: #2a375f;
+    --c-menu: var(--sf-menu-fill, rgba(26, 37, 71, 0.84));
+    --c-glass: var(--sf-glass-fill, rgba(28, 41, 82, 0.6));
+}
 
-    --jf-palette-background-default: var(--sf-bg);
-    --jf-palette-background-defaultChannel: 0 0 0;
-    --jf-palette-background-defaultImage: none;
-    --jf-palette-background-paper: var(--sf-raised);
-    --jf-palette-background-paperChannel: 28 28 30;
+[data-theme="purplehaze"] {
+    --c-bg: #0d0618;
+    --c-bg-rgb: 13, 6, 24;
+    --c-bg-channel: 13 6 24;
+    --c-raised: #1c1130;
+    --c-raised-channel: 28 17 48;
+    --c-field: #2c1e47;
+    --c-field-hover: #3a295b;
+    --c-menu: var(--sf-menu-fill, rgba(41, 27, 67, 0.84));
+    --c-glass: var(--sf-glass-fill, rgba(48, 31, 79, 0.6));
+}
 
-    --jf-palette-primary-main: var(--sf-accent);
-    --jf-palette-primary-light: var(--sf-accent);
-    --jf-palette-primary-dark: var(--sf-accent);
-    --jf-palette-primary-contrastText: var(--sf-on-accent);
-    --jf-palette-primary-mainChannel: 255 255 255;
-    --jf-palette-primary-contrastTextChannel: 0 0 0;
-    --jf-palette-secondary-main: var(--sf-accent);
-    --jf-palette-secondary-light: var(--sf-accent);
-    --jf-palette-secondary-dark: var(--sf-accent);
-    --jf-palette-secondary-contrastText: var(--sf-on-accent);
-    --jf-palette-secondary-mainChannel: 255 255 255;
-    --jf-palette-error-main: var(--sf-danger);
-    --jf-palette-error-dark: #d70015;
-    --jf-palette-error-light: #ff6961;
-    --jf-palette-error-contrastText: #fff;
-    --jf-palette-starIcon-main: var(--sf-text);
+[data-theme="light"],
+[data-theme="appletv"] {
+    --c-scheme: light;
+    --c-bg: #fff;
+    --c-bg-rgb: 255, 255, 255;
+    --c-bg-channel: 255 255 255;
+    --c-raised: #f2f2f6;
+    --c-raised-channel: 242 242 246;
+    --c-field: #e8e8ed;
+    --c-field-hover: #dcdce2;
+    --c-menu: var(--sf-menu-fill, rgba(250, 250, 252, 0.88));
+    --c-glass: var(--sf-glass-fill, rgba(250, 250, 252, 0.72));
+    --c-glass-hover: rgba(255, 255, 255, 0.92);
+    --c-glass-edge: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 2px 12px rgba(0, 0, 0, 0.07);
 
-    --jf-palette-text-primary: var(--sf-text);
-    --jf-palette-text-primaryChannel: 255 255 255;
-    --jf-palette-text-secondary: var(--sf-dim);
-    --jf-palette-text-secondaryChannel: 235 235 245;
-    --jf-palette-text-disabled: var(--sf-faint);
-    --jf-palette-divider: var(--sf-line);
-    --jf-palette-action-active: var(--sf-text);
-    --jf-palette-action-hover: var(--sf-hover);
-    --jf-palette-action-focus: var(--sf-press);
-    --jf-palette-action-selected: var(--sf-press);
-    --jf-palette-action-selectedOpacity: 0.16;
-    --jf-palette-action-disabled: var(--sf-faint);
+    --c-text: #1d1d1f;
+    --c-ink-channel: 0 0 0;
+    --c-body: rgba(0, 0, 0, 0.78);
+    --c-dim: rgba(60, 60, 67, 0.8);
+    --c-faint: rgba(60, 60, 67, 0.4);
+    --c-line: rgba(0, 0, 0, 0.1);
+    --c-hover: rgba(0, 0, 0, 0.06);
+    --c-press: rgba(0, 0, 0, 0.11);
+    --c-track: rgba(0, 0, 0, 0.16);
 
-    --jf-palette-AppBar-defaultBg: transparent;
-    --jf-palette-AppBar-darkBg: transparent;
-    --jf-palette-AppBar-transparentBg: transparent;
-    --jf-palette-AppBar-gradient: none;
-    --jf-palette-Button-inheritContainedBg: var(--sf-field);
-    --jf-palette-Button-inheritContainedHoverBg: #3a3a3c;
-    --jf-palette-FilledInput-bg: var(--sf-field);
-    --jf-palette-FilledInput-hoverBg: #363639;
-    --jf-palette-FilledInput-borderColor: transparent;
-    --jf-palette-SnackbarContent-bg: var(--sf-raised);
-    --jf-palette-SnackbarContent-color: var(--sf-text);
-    --jf-palette-Alert-infoFilledBg: var(--sf-field);
-    --jf-palette-Alert-infoFilledColor: var(--sf-text);
+    --c-accent: var(--sf-accent, #1d1d1f);
+    --c-on-accent: var(--sf-on-accent, #fff);
+    --c-shadow: rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="appletv"] {
+    --c-bg: #e3e3e8;
+    --c-bg-rgb: 227, 227, 232;
+    --c-bg-channel: 227 227 232;
+    --c-raised: #f3f3f6;
+    --c-raised-channel: 243 243 246;
+    --c-field: #d2d2d9;
+    --c-field-hover: #c5c5cd;
+}
+
+/* Sizes, motion and type, the same in every color */
+:root {
+    --sf-gutter: 3.3%;
+    --sf-nav: 4.25rem;
+    --sf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --sf-font: "International", -apple-system, "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", system-ui, sans-serif;
+    --c-danger: #ff453a;
 }
 
 /* Right-to-left languages mirror the movie pages. */
@@ -86,6 +170,71 @@
 @media (prefers-reduced-transparency: reduce) {
     :root {
         --sf-glass-blur: none;
-        --sf-glass-fill: #1c1c1e;
+        --sf-glass-fill: var(--c-raised);
+        --sf-menu-fill: var(--c-raised);
     }
+}
+
+/* Hand the same colors to Jellyfin's own variables. */
+:root[data-theme],
+[data-theme] .backgroundContainer.withBackdrop ~ * #itemDetailPage,
+[data-theme] .itemBackdrop[style*="url"] ~ *,
+[data-theme] .backgroundContainer.withBackdrop ~ * #loginPage,
+[data-theme] #videoOsdPage,
+[data-theme] #lyricPage,
+[data-theme] .osdHeader {
+    color: var(--c-text);
+    color-scheme: var(--c-scheme);
+
+    --jf-card-borderRadius: var(--sf-radius);
+
+    --jf-palette-background-default: var(--c-bg);
+    --jf-palette-background-defaultChannel: var(--c-bg-channel);
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-background-paper: var(--c-raised);
+    --jf-palette-background-paperChannel: var(--c-raised-channel);
+
+    --jf-palette-primary-main: var(--c-accent);
+    --jf-palette-primary-light: var(--c-accent);
+    --jf-palette-primary-dark: var(--c-accent);
+    --jf-palette-primary-contrastText: var(--c-on-accent);
+    --jf-palette-primary-mainChannel: var(--c-ink-channel);
+    --jf-palette-primary-contrastTextChannel: var(--c-bg-channel);
+    --jf-palette-secondary-main: var(--c-accent);
+    --jf-palette-secondary-light: var(--c-accent);
+    --jf-palette-secondary-dark: var(--c-accent);
+    --jf-palette-secondary-contrastText: var(--c-on-accent);
+    --jf-palette-secondary-mainChannel: var(--c-ink-channel);
+    --jf-palette-error-main: var(--c-danger);
+    --jf-palette-error-dark: #d70015;
+    --jf-palette-error-light: #ff6961;
+    --jf-palette-error-contrastText: #fff;
+    --jf-palette-starIcon-main: var(--c-text);
+
+    --jf-palette-text-primary: var(--c-text);
+    --jf-palette-text-primaryChannel: var(--c-ink-channel);
+    --jf-palette-text-secondary: var(--c-dim);
+    --jf-palette-text-secondaryChannel: var(--c-ink-channel);
+    --jf-palette-text-disabled: var(--c-faint);
+    --jf-palette-divider: var(--c-line);
+    --jf-palette-action-active: var(--c-text);
+    --jf-palette-action-hover: var(--c-hover);
+    --jf-palette-action-focus: var(--c-press);
+    --jf-palette-action-selected: var(--c-press);
+    --jf-palette-action-selectedOpacity: 0.16;
+    --jf-palette-action-disabled: var(--c-faint);
+
+    --jf-palette-AppBar-defaultBg: transparent;
+    --jf-palette-AppBar-darkBg: transparent;
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-Button-inheritContainedBg: var(--c-field);
+    --jf-palette-Button-inheritContainedHoverBg: var(--c-field-hover);
+    --jf-palette-FilledInput-bg: var(--c-field);
+    --jf-palette-FilledInput-hoverBg: var(--c-field-hover);
+    --jf-palette-FilledInput-borderColor: transparent;
+    --jf-palette-SnackbarContent-bg: var(--c-raised);
+    --jf-palette-SnackbarContent-color: var(--c-text);
+    --jf-palette-Alert-infoFilledBg: var(--c-field);
+    --jf-palette-Alert-infoFilledColor: var(--c-text);
 }

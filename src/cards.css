@@ -2,7 +2,7 @@
 
 .sectionTitle {
     margin: 0;
-    color: var(--sf-text);
+    color: var(--c-text);
     font-size: 1.375rem;
 }
 
@@ -11,12 +11,12 @@
 }
 
 .sectionTitleTextButton {
-    color: var(--sf-text) !important;
+    color: var(--c-text) !important;
 }
 
 .sectionTitleTextButton > .material-icons {
     margin-inline-start: 0.15em;
-    color: var(--sf-dim);
+    color: var(--c-dim);
     font-size: 0.75em;
 }
 
@@ -28,7 +28,7 @@
     width: 2.25rem;
     height: 2.25rem;
     padding: 0;
-    color: var(--sf-text);
+    color: var(--c-text);
     font-size: 1rem;
 }
 
@@ -44,16 +44,16 @@
 }
 
 .cardBox:not(.visualCardBox) .cardPadder {
-    background: var(--sf-raised);
+    background: var(--c-raised);
 }
 
 .cardPadder .cardImageIcon,
 .cardImageIcon {
-    color: rgba(255, 255, 255, 0.22);
+    color: var(--c-faint);
 }
 
 .defaultCardBackground {
-    background: var(--sf-raised);
+    background: var(--c-raised);
 }
 
 /* Jellyfin clips each card to its own box, which would cut the corners off a lifted one. */
@@ -89,7 +89,7 @@
 
 .cardText-secondary,
 .cardText-secondary > .button-link {
-    color: var(--sf-dim);
+    color: var(--c-dim);
     font-weight: 400;
 }
 
@@ -98,11 +98,6 @@
 .homeSectionsContainer .card[data-type="BoxSet"].overflowPortraitCard .cardText,
 #similarCollapsible .cardText {
     display: var(--sf-poster-labels);
-}
-
-/* The My Media cards already have the library's name on them. */
-.homeSectionsContainer .card[data-type="CollectionFolder"] .cardText {
-    display: none;
 }
 
 /* Watch progress: a slim white bar inside the artwork */
@@ -120,7 +115,7 @@
 
 .itemProgressBarForeground,
 .itemLinearProgress .MuiLinearProgress-bar {
-    background: var(--sf-accent) !important;
+    background: var(--c-accent) !important;
 }
 
 /* The same bar on library pages, which are built differently */
@@ -158,7 +153,7 @@
 .countIndicator {
     min-width: 1.5rem;
     height: 1.5rem;
-    color: var(--sf-text);
+    color: var(--c-text);
     background: rgba(20, 20, 22, 0.72);
     border-radius: 99px;
     box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.24);
@@ -183,7 +178,7 @@
 
     .card-hoverable:hover .cardScalable {
         transform: scale(var(--sf-hover-scale));
-        box-shadow: var(--sf-lift);
+        box-shadow: 0 1.25rem 2.5rem var(--c-shadow);
     }
 
     .card-hoverable:active .cardScalable {
@@ -194,7 +189,7 @@
 
 /* Reached with the Tab key: a white ring, with the controls showing */
 .card:has(:focus-visible) .cardScalable {
-    box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--sf-text);
+    box-shadow: 0 0 0 3px var(--c-bg), 0 0 0 5px var(--c-text);
 }
 
 .card:has(:focus-visible) .cardOverlayContainer {
@@ -208,8 +203,8 @@
     height: 2.5rem;
     margin: 0;
     padding: 0;
-    color: var(--sf-on-accent);
-    background: var(--sf-accent);
+    color: var(--c-on-accent);
+    background: var(--c-accent);
     font-size: 1rem;
 }
 
@@ -223,8 +218,8 @@
 }
 
 .cardOverlayContainer > .cardOverlayFab-primary:hover {
-    color: var(--sf-on-accent);
-    background: var(--sf-accent);
+    color: var(--c-on-accent);
+    background: var(--c-accent);
     transform: scale(1.08);
 }
 
@@ -244,7 +239,7 @@
     width: 2.25rem;
     height: 2.25rem;
     padding: 0;
-    color: var(--sf-text);
+    color: var(--c-text);
     font-size: 1rem;
 }
 
@@ -292,12 +287,6 @@
     text-align: center;
 }
 
-/* Resume and Next Up cards can be made bigger */
-.homeSectionsContainer .overflowBackdropCard[data-positionticks],
-.homeSectionsContainer .overflowBackdropCard[data-type="Episode"] {
-    zoom: var(--sf-resume-scale);
-}
-
 /* Letters down the side of a library */
 .alphaPicker {
     font-size: 0.6875rem;
@@ -305,13 +294,13 @@
 }
 
 .alphaPickerButton {
-    color: var(--sf-dim);
+    color: var(--c-dim);
     border-radius: 99px;
 }
 
 .alphaPickerButton-selected {
-    color: var(--sf-on-accent);
-    background: var(--sf-accent);
+    color: var(--c-on-accent);
+    background: var(--c-accent);
 }
 
 /* Selecting several items at once */

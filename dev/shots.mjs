@@ -2,6 +2,8 @@
 //
 //   CHROME=/path/to/chrome node dev/shots.mjs                        everything
 //   node dev/shots.mjs desktop phone --only home,movie               some of it
+//   node dev/shots.mjs desktop --theme light                         in another of the color themes
+//   node dev/shots.mjs desktop --css ':root{--sf-radius:0}' --tag square   with options set; the tag goes in the file name
 //   CHROME_TV=/path/to/chromium-69 node dev/shots.mjs tv             TV pages in the TV's own browser version
 //
 // Images go to .dev/shots/. Failed requests, script errors and sideways overflow are printed.
@@ -11,7 +13,10 @@ import { launch, wait } from './browser.mjs';
 const BASE = process.env.BASE ?? 'http://127.0.0.1:8097';
 const OUT = new URL('../.dev/shots/', import.meta.url);
 const args = process.argv.slice(2);
-const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
+const option = name => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : '');
+const only = option('only') ? option('only').split(',') : null;
+const theme = option('theme');
+const tag = option('tag') || theme;
 const DEVICES = {
     desktop: { width: 1440, height: 900, layout: 'modern' },
     phone: { width: 390, height: 844, scale: 2, mobile: true, layout: 'modern',
@@ -46,6 +51,7 @@ const press = async (page, icon) => {
 };
 
 const PAGES = {
+    'home-artwork': { path: 'home', ready: '#homeTab .card', on: ['desktop', 'tv'], settings: { enableBackdrops: 'true' } },
     login: { path: 'login', loggedOut: true, ready: '#loginPage:not(.hide)' },
     home: { path: 'home', ready: '#homeTab .card' },
     'home-hover': { path: 'home', ready: '#homeTab .card', on: ['desktop'], act: page => page.hover('#homeTab .section1 .card, #homeTab .card[data-positionticks]', 1) },
@@ -60,6 +66,17 @@ const PAGES = {
     'movie-more': { path: details(item('Movie', 'Tidewater')), ready: '#itemDetailPage:not(.hide) .btnPlay', act: page => page.run('window.scrollTo(0, 700)') },
     show: { path: details(item('Series')), ready: '#itemDetailPage:not(.hide) .btnPlay' },
     season: { path: details(item('Season', 'Season 2')), ready: '#childrenContent .listItem, #childrenContent .card' },
+    'season-1': { path: details(item('Season', 'Season 1')), ready: '#childrenContent .listItem', act: page => page.run('scrollTo(0, 380)') },
+    artwork: { path: details(item('Movie', 'Vega Nine')), ready: '#itemDetailPage:not(.hide) .btnPlay', on: ['tv', 'tv-new'], settings: { enableBackdrops: 'true' } },
+    'artwork-show': { path: details(item('Series')), ready: '#itemDetailPage:not(.hide) .btnPlay', on: ['tv', 'tv-new'], settings: { enableBackdrops: 'true' } },
+    lyrics: { path: details(item('MusicAlbum')), ready: '#childrenContent .listItem', act: async page => {
+        await page.run('document.querySelector("#itemDetailPage:not(.hide) .btnPlay").click()');
+        await page.until('document.querySelector(".nowPlayingBar:not(.hide), .headerAudioPlayerButton:not(.hide)")', 8000);
+        await page.run('location.hash = "#/lyrics"');
+        await page.until('document.querySelectorAll(".pastLyric").length > 1', 14000);
+        await wait(700);
+        return false;
+    } },
     episode: { path: details(item('Episode', 'Answering Back')), ready: '#itemDetailPage:not(.hide) .btnPlay' },
     person: { path: details(people[0].Id), ready: '#itemDetailPage:not(.hide) .card' },
     artist: { path: details(item('MusicArtist', 'Night Ferry')), ready: '#itemDetailPage:not(.hide) .card' },
@@ -112,17 +129,18 @@ const credentials = JSON.stringify({ Servers: [{ ManualAddress: BASE, manualAddr
 await mkdir(OUT, { recursive: true });
 
 async function capture(browser, device, name) {
-    const { path, ready, act, loggedOut } = PAGES[name];
+    const { path, ready, act, loggedOut, settings = {} } = PAGES[name];
     const { layout, ...screen } = DEVICES[device];
-    const page = await browser.open({ ...screen, origin: BASE, storage: { layout, enableAutoLogin: 'true', jellyfin_credentials: loggedOut ? '{}' : credentials } });
+    const page = await browser.open({ ...screen, origin: BASE, storage: { layout, enableAutoLogin: 'true', jellyfin_credentials: loggedOut ? '{}' : credentials, ...(theme && { [`${user}-appTheme`]: theme, appTheme: theme }), [`${user}-customCss`]: option('css'), ...Object.fromEntries(Object.entries(settings).map(([key, value]) => [`${user}-${key}`, value])) } });
     await page.goto(`${BASE}/web/#/${path}`);
     const found = await page.until(`document.querySelector(${JSON.stringify(ready)}) && document.fonts.status === "loaded"`);
     // The theme arrives a moment after the page does
-    if (!await page.until('getComputedStyle(document.documentElement).getPropertyValue("--sf-bg")', 8000)) page.problems.push('the theme never loaded');
+    if (!await page.until('getComputedStyle(document.documentElement).getPropertyValue("--c-bg")', 8000)) page.problems.push('the theme never loaded');
     await page.idle();
+    await page.until('!document.querySelector(".backdropImageFadeIn")', 3000);
     // An action returns false when the shot has to be taken right away, such as controls that fade out
     if (!act || await act(page) !== false) await page.idle(300, 3000);
-    await writeFile(new URL(`${device}-${name}.png`, OUT), await page.shot());
+    await writeFile(new URL(`${device}-${name}${tag && `@${tag}`}.png`, OUT), await page.shot());
     const overflow = await page.run('(() => { const x = scrollX; scrollTo(9999, scrollY); const moved = scrollX - x; scrollTo(x, scrollY); return moved; })()');
     const notes = [...new Set(page.problems)];
     if (!found) notes.unshift(`never saw ${ready}`);

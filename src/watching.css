@@ -1,0 +1,77 @@
+/*
+ * Spoiler guard (--sf-spoiler-guard): pictures and descriptions of episodes you have not started stay blurred.
+ * Pointing at one shows it. On a phone, open the episode and tap its description.
+ */
+.listItem[data-type="Episode"]:has(.playstatebutton-icon-unplayed):not([data-positionticks]) .listItemImage {
+    position: relative;
+    overflow: hidden;
+}
+
+.listItem[data-type="Episode"]:has(.playstatebutton-icon-unplayed):not([data-positionticks]) .listItemImage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backdrop-filter: var(--sf-spoiler-guard);
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.listItem[data-type="Episode"] .listItemImageButton {
+    z-index: 1;
+}
+
+.listItem[data-type="Episode"]:has(.playstatebutton-icon-unplayed):not([data-positionticks]) .listItem-overview,
+.listItem[data-type="Episode"]:has(.playstatebutton-icon-unplayed):not([data-positionticks]) .listItem-bottomoverview {
+    filter: var(--sf-spoiler-guard);
+    transition: filter 0.3s;
+}
+
+/* Rows such as Next Up, but only when the picture is a frame from the episode rather than the show's poster */
+.card[data-type="Episode"]:not([data-positionticks]):not(:has(.playedIndicator)) .cardScalable:has(.cardImageContainer[style*="/Images/Primary"]) {
+    overflow: hidden;
+}
+
+.card[data-type="Episode"]:not([data-positionticks]):not(:has(.playedIndicator)) .cardImageContainer[style*="/Images/Primary"] {
+    filter: var(--sf-spoiler-guard);
+    transition: filter 0.3s;
+}
+
+/* The episode's own page */
+#itemDetailPage:has(.itemName.subtitle):has(.btnPlaystate .playstatebutton-icon-unplayed):not(:has(.btnReplay:not(.hide))) .overview {
+    filter: var(--sf-spoiler-guard);
+    transition: filter 0.3s;
+}
+
+.listItem[data-type="Episode"]:hover .listItemImage::after {
+    opacity: 0;
+}
+
+.listItem[data-type="Episode"]:hover .listItem-overview,
+.listItem[data-type="Episode"]:hover .listItem-bottomoverview,
+.card[data-type="Episode"]:hover .cardImageContainer[style*="/Images/Primary"],
+#itemDetailPage .overview:hover {
+    filter: none !important;
+}
+
+/* Faded posters for things you have watched (--sf-watched-opacity) */
+/* Fade into the page, not into the placeholder a card shows while its picture loads. */
+.card:has(.playedIndicator) .cardBox:not(.visualCardBox) .cardPadder {
+    background: rgba(var(--c-bg-rgb), 0);
+}
+
+.card:has(.playedIndicator) canvas {
+    opacity: calc((var(--sf-watched-opacity) - 0.99) * 100);
+}
+
+/* !important, because library pages set the picture's opacity on the element itself while it loads */
+.card:has(.playedIndicator) a.cardImageContainer,
+.card:has(.playedIndicator) .cardImageContainer > div > img {
+    opacity: var(--sf-watched-opacity) !important;
+    transition: opacity 0.3s;
+}
+
+.card:has(.playedIndicator):hover a.cardImageContainer,
+.card:has(.playedIndicator):hover .cardImageContainer > div > img {
+    opacity: 1 !important;
+}

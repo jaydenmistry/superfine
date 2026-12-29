@@ -11,8 +11,7 @@
     --sf-nav: 5rem;
     --sf-hover-scale: 1;
     --sf-glass-blur: none;
-    --sf-glass-fill: #1c1c1e;
-    --sf-dim: rgba(235, 235, 245, 0.7);
+    --sf-glass-fill: var(--c-raised);
     font-size: 140%;
     /* This browser does not pick the right cut of the font by itself. */
     font-variation-settings: "opsz" 18;
@@ -35,8 +34,8 @@
 .layout-tv .alphaPickerButton-tv:focus,
 .layout-tv .emby-button.show-focus:focus .listItem,
 .layout-tv .emby-button.show-focus:focus .listItemIcon {
-    color: #000 !important;
-    background: #fff !important;
+    color: var(--c-bg) !important;
+    background: var(--c-text) !important;
     outline: none;
 }
 
@@ -56,12 +55,12 @@
 .layout-tv .emby-select-withcolor:focus,
 .layout-tv .emby-input:focus,
 .layout-tv .emby-textarea:focus {
-    box-shadow: 0 0 0 0.2rem #fff;
+    box-shadow: 0 0 0 0.2rem var(--c-text);
     transform: none;
 }
 
 .layout-tv .emby-checkbox:focus + span + .checkboxOutline {
-    box-shadow: 0 0 0 0.2rem #fff;
+    box-shadow: 0 0 0 0.2rem var(--c-text);
 }
 
 /* Cards: a white ring with a thin gap, and a small step forward */
@@ -78,7 +77,7 @@
 
 .layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable,
 .layout-tv .card:focus .cardBox.visualCardBox {
-    box-shadow: 0 0 0 0.15rem #000, 0 0 0 0.375rem #fff;
+    box-shadow: 0 0 0 0.15rem var(--c-bg), 0 0 0 0.375rem var(--c-text);
     transform: scale(1.05);
 }
 
@@ -113,7 +112,7 @@
 
 /* Top bar */
 .layout-tv .skinHeader {
-    color: #fff;
+    color: var(--c-text);
     background: transparent;
 }
 
@@ -162,15 +161,15 @@
     height: auto;
     margin: 0 0.15rem;
     padding: 0.5rem 1.1rem;
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--c-dim);
     border-radius: 99px;
     font-size: 1rem;
     font-weight: 600;
 }
 
 .layout-tv .emby-tab-button-active {
-    color: #fff;
-    background: rgba(118, 118, 128, 0.36);
+    color: var(--c-text);
+    background: var(--c-press);
 }
 
 .layout-tv .alphaPicker {
@@ -194,16 +193,64 @@
     padding-top: 1.5rem;
 }
 
-.layout-tv .backgroundContainer.withBackdrop {
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.62)), linear-gradient(transparent 40%, #000);
-}
-
 .layout-tv .detailImageContainer .card {
     display: block;
 }
 
 .layout-tv [dir] .detailRibbon {
     background: none;
+}
+
+/*
+ * With "Backdrops" turned on in the TV's own Settings > Display, the artwork fills the screen and the poster
+ * makes room for it, like on a computer. The artwork comes before the page in the document, which is how
+ * this browser can tell that it is there.
+ */
+.layout-tv .backgroundContainer.withBackdrop {
+    background: linear-gradient(90deg, rgba(var(--c-bg-rgb), 0.78), rgba(var(--c-bg-rgb), 0.24) 52%, rgba(var(--c-bg-rgb), 0) 76%), linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 20%, rgba(var(--c-bg-rgb), 0) 42%, rgba(var(--c-bg-rgb), 0.8) 84%, var(--c-bg));
+}
+
+/* Behind home and library pages the artwork is dimmed. The page itself does it, since this browser cannot
+   tell the artwork which page is open. */
+.layout-tv .backgroundContainer.withBackdrop ~ * .libraryPage:not(.itemDetailPage) {
+    background: rgba(var(--c-bg-rgb), 0.72);
+}
+
+.layout-tv .backgroundContainer.withBackdrop ~ * #itemDetailPage .detailImageContainer .portraitCard,
+.layout-tv .backgroundContainer.withBackdrop ~ * #itemDetailPage .detailImageContainer .backdropCard {
+    display: none;
+}
+
+.layout-tv .backgroundContainer.withBackdrop ~ * #itemDetailPage .detailPageWrapperContainer {
+    padding-top: 0;
+    background: linear-gradient(rgba(var(--c-bg-rgb), 0), rgba(var(--c-bg-rgb), 0.5) 14rem, var(--c-bg) 30rem);
+}
+
+.layout-tv .backgroundContainer.withBackdrop ~ * #itemDetailPage .detailRibbon,
+.layout-tv .backgroundContainer.withBackdrop ~ * #itemDetailPage .detailPagePrimaryContent {
+    padding-left: var(--sf-gutter) !important;
+}
+
+.layout-tv .backgroundContainer.withBackdrop ~ * #itemDetailPage .detailLogo {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    display: block !important;
+    width: 36vw;
+    height: 9rem;
+    margin: 30vh var(--sf-gutter) 0;
+    background-position: left bottom;
+}
+
+.layout-tv .backgroundContainer.withBackdrop ~ * #itemDetailPage .detailLogo:not(.hide) + .detailPageWrapperContainer .nameContainer > h1 {
+    display: none;
+}
+
+/* No logo: the same space, without the picture, and the title below it */
+.layout-tv .backgroundContainer.withBackdrop ~ * #itemDetailPage .detailLogo.hide {
+    height: 5rem;
+    background-image: none !important;
 }
 
 .layout-tv .itemMiscInfo {
@@ -224,8 +271,8 @@
 
 .layout-tv .detailButton.btnPlay {
     width: auto;
-    background: #2c2c2e;
-    color: #fff;
+    background: var(--c-field);
+    color: var(--c-text);
 }
 
 .layout-tv .detailButton.btnPlay::after {
@@ -263,6 +310,10 @@
     font-size: 1.0625rem;
 }
 
+.layout-tv .itemDetailsGroup {
+    margin-top: 1rem;
+}
+
 .layout-tv #childrenContent .listItem-largeImage .listItemImage {
     width: 14rem !important;
     height: 7.875rem !important;
@@ -272,7 +323,7 @@
 
 /* Menus and dialogs: solid, because there is no blur to keep them readable */
 .layout-tv .actionSheet {
-    background: #1c1c1e !important;
+    background: var(--c-raised) !important;
 }
 
 .layout-tv .actionSheetMenuItem {
@@ -314,4 +365,16 @@
 
 .layout-tv .mdl-slider.show-focus:focus::-webkit-slider-thumb {
     transform: scale(1.6);
+}
+
+/* Lyrics. The current line already stands out, so it does not need the button highlight. */
+.layout-tv .lyricsLine.show-focus:focus,
+.layout-tv .lyricsLine:focus {
+    color: #fff !important;
+    background: transparent !important;
+    box-shadow: -1.25rem 0 0 -1rem #fff;
+}
+
+.layout-tv .lyricPage {
+    padding: 0 14vw;
 }

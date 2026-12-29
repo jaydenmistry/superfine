@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { transform } from 'lightningcss';
 
 const ROOT = new URL('../', import.meta.url);
-const PARTS = ['fonts', 'options', 'tokens', 'base', 'icons', 'nav', 'cards', 'details', 'player', 'pages', 'tv'];
+const PARTS = ['fonts', 'options', 'tokens', 'base', 'icons', 'nav', 'cards', 'tiles', 'details', 'player', 'pages', 'watching', 'switches', 'tv'];
 
 // Samsung TVs from 2020 run Chromium 69. It ignores what it does not know, and one unknown selector
 // or value throws away the whole rule, so the TV stylesheet has to stay inside what that browser supports.

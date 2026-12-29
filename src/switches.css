@@ -1,0 +1,80 @@
+/* Show or hide parts of the interface, and change the size of posters. See options.css for the list. */
+
+/* Top bar. The first selector is Jellyfin's Modern layout, the second is the one on TVs. */
+.MuiAppBar-root .MuiIconButton-root:has([data-testid="GroupsIcon"]) {
+    display: var(--sf-syncplay-button);
+}
+
+.headerSyncButton:not(.hide) {
+    display: var(--sf-syncplay-button);
+}
+
+.MuiAppBar-root .MuiIconButton-root:has([data-testid="CastIcon"], [data-testid="CastConnectedIcon"]) {
+    display: var(--sf-cast-button);
+}
+
+.headerCastButton:not(.hide) {
+    display: var(--sf-cast-button);
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-root:has([data-testid="FavoriteIcon"]) {
+    display: var(--sf-favorites-link);
+}
+
+/* Movie pages */
+.starRatingContainer {
+    display: var(--sf-star-rating);
+}
+
+.mediaInfoCriticRating {
+    display: var(--sf-critic-rating);
+}
+
+/* Not on phones, where Jellyfin leaves it out to save space. */
+.layout-desktop .itemMiscInfo .endsAt,
+.layout-desktop .listItemMediaInfo .endsAt,
+.layout-tv .itemMiscInfo .endsAt,
+.layout-tv .listItemMediaInfo .endsAt {
+    display: var(--sf-ends-at);
+}
+
+.itemExternalLinks:not(.hide) {
+    display: var(--sf-external-links);
+}
+
+/*
+ * Poster size. Rows are sized from the width of the window, so they can simply be scaled. Library pages
+ * become a grid that fits as many posters as there is room for.
+ */
+.overflowPortraitCard,
+.overflowSquareCard,
+.overflowBackdropCard {
+    zoom: var(--sf-poster-size);
+}
+
+.homeSectionsContainer .overflowBackdropCard[data-positionticks],
+.homeSectionsContainer .overflowBackdropCard[data-type="Episode"] {
+    zoom: calc(var(--sf-poster-size) * var(--sf-resume-scale));
+}
+
+.MuiBox-root.itemsContainer.vertical-wrap:has(> .card) {
+    --column: 11.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--column) * var(--sf-poster-size)), 1fr));
+}
+
+.MuiBox-root.itemsContainer.vertical-wrap:has(> .backdropCard) {
+    --column: 18rem;
+}
+
+.layout-mobile .MuiBox-root.itemsContainer.vertical-wrap:has(> .card) {
+    --column: 6.5rem;
+}
+
+.layout-mobile .MuiBox-root.itemsContainer.vertical-wrap:has(> .backdropCard) {
+    --column: 10.5rem;
+}
+
+.MuiBox-root.itemsContainer.vertical-wrap > .card {
+    width: auto !important;
+}

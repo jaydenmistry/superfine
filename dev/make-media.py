@@ -60,6 +60,9 @@ EPISODES = {
     2: ["Thaw", "Dead Air", "Two Voices", "Blue Hour"],
 }
 STILLS = ["quiet", "northline", "vega", "tidewater", "medusa", "lanterns", "meridian", "northline"]
+LYRICS = ["The harbor lights are going out", "One by one along the bay", "I can hear the engines turning", "Carry all the night away",
+          "Hold the line and hold it steady", "We are closer than we were", "Every wave a little softer", "Every light a little blur",
+          "Bring me in on quiet water", "Bring me in before the dawn", "Leave the lantern in the window", "I will know which way is home"]
 TRACKS = ["Harbor Lights", "Low Tide", "Ferry Song", "Undertow", "Night Crossing", "Home Port"]
 
 
@@ -175,6 +178,7 @@ ImageOps.fit(load("tidewater", 0.6), (800, 800), Image.LANCZOS, centering=(0.62,
 ImageOps.fit(load("quiet"), (800, 800), Image.LANCZOS).save(album.parent / "folder.jpg", quality=90)
 load("quiet").resize((1920, 1080), Image.LANCZOS).save(album.parent / "backdrop.jpg", quality=90)
 (album / "tracks.txt").write_text("\n".join(TRACKS) + "\n")
+(album / f"01 - {TRACKS[0]}.lrc").write_text("\n".join(f"[00:{i * 2:02}.00]{line}" for i, line in enumerate(LYRICS)) + "\n")
 
 faces = OUT / "people"
 faces.mkdir(exist_ok=True)

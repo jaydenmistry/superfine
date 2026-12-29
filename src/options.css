@@ -3,31 +3,59 @@
  *
  *     @import url("https://cdn.jsdelivr.net/gh/jaydenmistry/superfine@main/superfine.css");
  *     :root { --sf-accent: #ffd60a; }
+ *
+ * The theme builder writes these for you: https://jaydenmistry.github.io/superfine/
+ *
+ * Four more have no default here because the default depends on the color theme:
+ *     --sf-accent          highlight color
+ *     --sf-on-accent       text on top of the highlight color
+ *     --sf-glass-fill      color of the glass behind the nav and round buttons
+ *     --sf-menu-fill       color of menus
  */
 :root {
-    /* Highlight color, and the text color that sits on top of it */
-    --sf-accent: #fff;
-    --sf-on-accent: #000;
+    /* ---- Looks ---- */
 
     /* Corner radius of posters and thumbnails */
     --sf-radius: 12px;
 
-    /* Titles under posters on the home page: none or block. (Library pages follow Jellyfin's own View settings.) */
-    --sf-poster-labels: none;
+    /* Size of posters and thumbnails. 1.25 is 25% bigger, 0.8 is smaller */
+    --sf-poster-size: 1;
 
-    /* Extra buttons on cards (watched, favorite, and play on phones): none or inline-flex */
-    --sf-card-buttons: none;
+    /* Extra size for Continue Watching and Next Up on the home page */
+    --sf-resume-scale: 1;
 
     /* How much a card grows when you point at it. 1 turns it off */
     --sf-hover-scale: 1.05;
 
-    /* Size of the Continue Watching and Next Up cards. 1.25 makes them 25% bigger */
-    --sf-resume-scale: 1;
-
     /* Movie and show pages: left or center */
     --sf-page-align: left;
 
-    /* Glass behind the nav, menus and round buttons. For solid ones: none, and #1c1c1e */
+    /* Blur behind glass. none turns it off */
     --sf-glass-blur: blur(22px) saturate(1.7);
-    --sf-glass-fill: rgba(34, 34, 38, 0.56);
+
+    /* Superfine's own pictures for the library tiles on the home page: block or none */
+    --sf-library-tiles: block;
+
+    /* Blurred album art behind lyrics: block or none */
+    --sf-music-art: block;
+
+    /* ---- Watching ---- */
+
+    /* Hide pictures and descriptions of episodes you have not watched: blur(14px) or none */
+    --sf-spoiler-guard: none;
+
+    /* Fade posters of things you have watched. 0.4 is a good start; 1 leaves them alone */
+    --sf-watched-opacity: 1;
+
+    /* ---- Show or hide. none hides each of these ---- */
+
+    --sf-poster-labels: none;           /* block shows titles under posters on the home page */
+    --sf-card-buttons: none;            /* inline-flex shows watched and favorite on cards, and play on phones */
+    --sf-syncplay-button: inline-flex;
+    --sf-cast-button: inline-flex;
+    --sf-favorites-link: inline-flex;
+    --sf-star-rating: inline-flex;
+    --sf-critic-rating: flex;
+    --sf-ends-at: block;
+    --sf-external-links: block;         /* IMDb, TheMovieDb and other links on movie pages */
 }

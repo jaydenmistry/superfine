@@ -6,12 +6,17 @@
 }
 
 .backgroundContainer.withBackdrop {
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.18) 48%, transparent 70%), linear-gradient(rgba(0, 0, 0, 0.42), transparent 22%, transparent 40%, rgba(0, 0, 0, 0.72) 80%, #000);
+    background: linear-gradient(90deg, rgba(var(--c-bg-rgb), 0.72), rgba(var(--c-bg-rgb), 0.18) 48%, rgba(var(--c-bg-rgb), 0) 70%), linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0) 22%, rgba(var(--c-bg-rgb), 0) 40%, rgba(var(--c-bg-rgb), 0.72) 80%, var(--c-bg));
     opacity: 1;
 }
 
 [dir="rtl"] .backgroundContainer.withBackdrop {
-    background: linear-gradient(270deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.18) 48%, transparent 70%), linear-gradient(rgba(0, 0, 0, 0.42), transparent 22%, transparent 40%, rgba(0, 0, 0, 0.72) 80%, #000);
+    background: linear-gradient(270deg, rgba(var(--c-bg-rgb), 0.72), rgba(var(--c-bg-rgb), 0.18) 48%, rgba(var(--c-bg-rgb), 0) 70%), linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0) 22%, rgba(var(--c-bg-rgb), 0) 40%, rgba(var(--c-bg-rgb), 0.72) 80%, var(--c-bg));
+}
+
+/* Anywhere else (home and library pages, with Backdrops turned on in Settings) artwork is only a mood. */
+:root:not(:has(#itemDetailPage:not(.hide))) .backgroundContainer.withBackdrop {
+    background: rgba(var(--c-bg-rgb), 0.82);
 }
 
 .itemBackdrop {
@@ -55,6 +60,11 @@
     text-align: var(--sf-page-align);
 }
 
+.nameContainer > h1,
+.nameContainer > h3 {
+    color: var(--c-text);
+}
+
 .nameContainer > h1 {
     margin: 0;
     font-size: clamp(2.5rem, 5vw, 4.25rem);
@@ -80,7 +90,7 @@
 }
 
 .nameContainer > h4.originalTitle {
-    color: var(--sf-dim);
+    color: var(--c-dim);
     font-size: 1rem;
     font-weight: 500;
 }
@@ -105,7 +115,7 @@
     align-items: center;
     justify-content: var(--sf-page-align);
     margin: 0.875rem 0 0 !important;
-    color: rgba(255, 255, 255, 0.84);
+    color: var(--c-body);
     font-size: 0.9375rem;
     font-weight: 500;
 }
@@ -124,7 +134,7 @@
     padding: 0.05rem 0.4rem;
     color: inherit;
     background: none;
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--c-dim);
     border-radius: 5px;
     font-size: 0.75rem;
     font-weight: 600;
@@ -137,7 +147,7 @@
 
 .starIcon {
     margin-inline-end: 0.3rem;
-    color: var(--sf-text);
+    color: var(--c-text);
     font-size: 0.95rem;
 }
 
@@ -163,12 +173,12 @@
     height: 2.875rem;
     margin: 0 !important;
     padding: 0 !important;
-    color: var(--sf-text);
-    background: var(--sf-glass-fill);
+    color: var(--c-text);
+    background: var(--c-glass);
     -webkit-backdrop-filter: var(--sf-glass-blur);
     backdrop-filter: var(--sf-glass-blur);
     border-radius: 99px;
-    box-shadow: var(--sf-glass-edge);
+    box-shadow: var(--c-glass-edge);
     transition: background 0.2s, transform 0.12s ease-out;
 }
 
@@ -177,8 +187,8 @@
 }
 
 .detailButton:hover {
-    color: var(--sf-text);
-    background: rgba(90, 90, 96, 0.6);
+    color: var(--c-text);
+    background: var(--c-glass-hover);
 }
 
 .detailButton:active {
@@ -193,8 +203,8 @@
     width: auto;
     min-width: 8.5rem;
     padding: 0 1.75rem 0 1.4rem !important;
-    color: var(--sf-on-accent);
-    background: var(--sf-accent);
+    color: var(--c-on-accent);
+    background: var(--c-accent);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: none;
@@ -223,13 +233,13 @@
 }
 
 .ratingbutton-icon-withrating {
-    color: var(--sf-text);
+    color: var(--c-text);
 }
 
 .btnPlaystate.playstatebutton-played,
 .btnPlaystate:has(.playstatebutton-icon-played) {
-    color: #000;
-    background: rgba(255, 255, 255, 0.9);
+    color: var(--c-bg);
+    background: var(--c-text);
 }
 
 .playstatebutton-icon-played {
@@ -289,7 +299,7 @@
 .overview {
     max-width: 65ch;
     margin: 0;
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--c-body);
     font-size: 1.0625rem;
     line-height: 1.5;
     text-wrap: pretty;
@@ -306,7 +316,7 @@
 .overview-expand {
     display: inline-block;
     margin-top: 0.375rem;
-    color: var(--sf-text) !important;
+    color: var(--c-text) !important;
     font-weight: 600;
     text-decoration: none;
 }
@@ -322,14 +332,14 @@
     display: inline-block;
     margin: 0 0.25rem 0.5rem 0;
     padding: 0.3rem 0.8rem;
-    color: var(--sf-text);
-    background: var(--sf-hover);
+    color: var(--c-text);
+    background: var(--c-hover);
     border-radius: 99px;
     text-decoration: none;
 }
 
 .itemExternalLinks > .button-link:hover {
-    background: var(--sf-press);
+    background: var(--c-press);
 }
 
 /* Credits and tracks */
@@ -352,7 +362,7 @@
     flex: 0 0 6.5rem;
     margin: 0;
     padding: 0;
-    color: var(--sf-dim);
+    color: var(--c-dim);
     font-size: 0.9375rem;
     font-weight: 400;
 }
@@ -380,7 +390,7 @@
 }
 
 .trackSelections .selectContainer .detailTrackSelect:not([disabled]) {
-    background: var(--sf-field) !important;
+    background: var(--c-field) !important;
 }
 
 .trackSelections .detailTrackSelect:not([disabled]) + .selectArrowContainer {
@@ -398,7 +408,7 @@
 /* Further down, the page turns black so rows stay readable over the artwork. */
 .layout-desktop .noBackdropTransparency .detailPageWrapperContainer,
 .layout-desktop .detailPageWrapperContainer {
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.5) 16rem, #000 32rem);
+    background: linear-gradient(rgba(var(--c-bg-rgb), 0), rgba(var(--c-bg-rgb), 0.5) 16rem, var(--c-bg) 32rem);
 }
 
 .detailPageSecondaryContainer {
@@ -429,19 +439,19 @@
 }
 
 .listItem .mediaInfoItem {
-    color: var(--sf-dim);
+    color: var(--c-dim);
     font-size: 0.875rem;
 }
 
 .listItem-overview,
 .listItem-bottomoverview {
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--c-body);
     font-size: 0.9375rem;
     line-height: 1.45;
 }
 
 .listItemImageButton {
-    color: var(--sf-text);
+    color: var(--c-text);
     background: rgba(20, 20, 22, 0.6);
     border-radius: 50%;
 }
@@ -489,7 +499,7 @@
     }
 
     .detailImageContainer .cardScalable {
-        box-shadow: var(--sf-lift);
+        box-shadow: 0 1.25rem 2.5rem var(--c-shadow);
     }
 
     .detailRibbon,
@@ -515,7 +525,7 @@
 
 /* An album still gets its artist's backdrop, but only as a hint of color. */
 :root:has(#itemDetailPage:not(.hide) .detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) .backgroundContainer.withBackdrop {
-    background: linear-gradient(rgba(0, 0, 0, 0.72), #000 85%);
+    background: linear-gradient(rgba(var(--c-bg-rgb), 0.72), var(--c-bg) 85%);
 }
 
 /* ---------- Phones ---------- */
@@ -527,7 +537,7 @@
 }
 
 .layout-mobile .itemBackdrop::before {
-    background: linear-gradient(rgba(0, 0, 0, 0.5), transparent 24%, transparent 48%, rgba(0, 0, 0, 0.7) 82%, #000);
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 24%, rgba(var(--c-bg-rgb), 0) 48%, rgba(var(--c-bg-rgb), 0.7) 82%, var(--c-bg));
 }
 
 .layout-mobile .itemBackdrop:not([style*="url"]) {
@@ -536,6 +546,12 @@
 
 .layout-mobile .itemBackdrop:not([style*="url"])::before {
     display: none;
+}
+
+/* Everything after the artwork sits on the color it fades into. */
+.layout-mobile .itemBackdrop[style*="url"] ~ .detailPageWrapperContainer {
+    min-height: 70vh;
+    background: linear-gradient(rgba(var(--c-bg-rgb), 0), var(--c-bg) 2rem);
 }
 
 /* The logo or title overlaps the bottom of the artwork. */
@@ -646,7 +662,7 @@
 .layout-mobile #itemDetailPage:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) {
     .itemBackdrop {
         height: calc(var(--sf-nav) + 1rem);
-        background-image: none !important;
+        background: var(--c-bg) !important;
     }
 
     .itemBackdrop::before,
@@ -656,6 +672,7 @@
 
     .detailPageWrapperContainer {
         margin-top: 0 !important;
+        background: var(--c-bg);
     }
 
     .nameContainer > h1 {
