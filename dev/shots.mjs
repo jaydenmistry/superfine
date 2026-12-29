@@ -38,6 +38,9 @@ const PAGES = {
     login: { path: 'login', loggedOut: true, ready: '#loginPage:not(.hide)' },
     home: { path: 'home', ready: '#homeTab .card' },
     'home-hover': { path: 'home', ready: '#homeTab .card', on: ['desktop'], act: page => page.hover('#homeTab .section1 .card, #homeTab .card[data-positionticks]', 1) },
+    remote: { path: 'home', ready: '#homeTab .card', on: ['tv'], act: async page => {
+        for (const [key, code] of [['ArrowDown', 40], ['ArrowRight', 39], ['ArrowRight', 39]]) { await page.key(key, code); await wait(250); }
+    } },
     movies: { path: `movies?topParentId=${view('Movies')}&collectionType=movies`, ready: '.card' },
     shows: { path: `tv?topParentId=${view('Shows')}&collectionType=tvshows`, ready: '.card' },
     music: { path: `music?topParentId=${view('Music')}&collectionType=music`, ready: '.card' },

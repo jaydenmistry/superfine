@@ -290,6 +290,14 @@
     text-wrap: pretty;
 }
 
+.overview p {
+    margin: 0 0 0.75em;
+}
+
+.overview p:last-child {
+    margin-bottom: 0;
+}
+
 .overview-expand {
     display: inline-block;
     margin-top: 0.375rem;
@@ -329,8 +337,8 @@
     display: flex;
     align-items: baseline;
     max-width: none;
-    margin: 0;
-    padding: 0.25rem 0;
+    margin: 0 !important;
+    padding: 0.2rem 0;
     font-size: 0.9375rem;
 }
 
@@ -368,6 +376,13 @@
 
 .trackSelections .selectContainer .detailTrackSelect:not([disabled]) {
     background: var(--sf-field) !important;
+}
+
+.trackSelections .detailTrackSelect:not([disabled]) + .selectArrowContainer {
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
 }
 
 .trackSelections .selectContainer .detailTrackSelect[disabled] {

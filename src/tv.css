@@ -86,6 +86,12 @@
     border-radius: 50% !important;
 }
 
+/* Room for the ring at the edges of rows and grids */
+.layout-tv .vertical-wrap,
+.layout-tv .padded-top-focusscale {
+    padding-top: 0.75rem;
+}
+
 .layout-tv .cardText-first {
     padding-top: 0.9em;
 }
@@ -102,7 +108,22 @@
 }
 
 .layout-tv .headerTop {
-    padding: 1rem 0;
+    height: var(--sf-nav);
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Tabs share the row with the buttons instead of being pulled up from the row below. */
+.layout-tv .sectionTabs {
+    position: absolute;
+    top: 0;
+    left: 22.5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55%;
+    height: var(--sf-nav);
+    margin: 0;
 }
 
 .layout-tv .headerButton {

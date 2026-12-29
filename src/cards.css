@@ -56,8 +56,17 @@
     background: var(--sf-raised);
 }
 
-/* Titles */
+/* Jellyfin clips each card to its own box, which would cut the corners off a lifted one. */
+.card:not(.show-animation),
+.cardBox {
+    contain: none;
+    overflow: visible;
+}
+
+/* Titles. They sit above the lifted card's shadow, which would otherwise dim them. */
 .cardText {
+    position: relative;
+    z-index: 1;
     padding: 0.15em 0.1em 0;
     font-size: 0.875rem;
     line-height: 1.35;
