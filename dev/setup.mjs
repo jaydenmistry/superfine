@@ -74,7 +74,7 @@ for (const [i, [name, share]] of [['Answering Back', 0.62], ['Paper Lanterns', 0
         PlaybackPositionTicks: Math.round(item.RunTimeTicks * share), Played: false, LastPlayedDate: new Date(now - i * 36e5).toISOString()
     });
 }
-for (const name of ['First Signal', 'Static', 'The Ice Road', 'Glass Harbor', 'Deep Field']) await api('POST', `/UserPlayedItems/${byName(name).Id}?userId=${user}`);
+for (const name of ['First Signal', 'Static', 'The Ice Road', 'Thaw', 'Glass Harbor', 'Deep Field']) await api('POST', `/UserPlayedItems/${byName(name).Id}?userId=${user}`);
 for (const name of ['Moon Jelly', 'Vega Nine', 'Tidewater', 'Saltglass']) await api('POST', `/UserFavoriteItems/${byName(name).Id}?userId=${user}`);
 
 const people = (await api('GET', '/Persons?limit=100')).Items;

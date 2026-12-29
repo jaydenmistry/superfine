@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superfine theme builder</title>
+<meta name="description" content="Pick options for the Superfine Jellyfin theme, see them on real pages, and copy the finished CSS.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M12 9.5v13L23 16z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/International.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="builder/builder.css">
+</head>
+<body>
+<header class="top">
+    <h1>Superfine</h1>
+    <p>Theme builder for Jellyfin 12</p>
+    <a href="https://github.com/jaydenmistry/superfine">GitHub</a>
+</header>
+
+<main>
+    <section class="stage" aria-label="Preview">
+        <div class="bar">
+            <div class="tabs" id="pages" role="group" aria-label="Page to preview"></div>
+            <div class="tabs" id="devices" role="group" aria-label="Screen to preview"></div>
+        </div>
+        <div class="frame" id="frame">
+            <iframe id="preview" title="Preview of the theme on a real Jellyfin page" tabindex="-1"></iframe>
+        </div>
+        <div class="bar under">
+            <div class="swatches" id="themes" role="group" aria-label="Color theme to preview"></div>
+            <p id="theme-note"></p>
+        </div>
+    </section>
+
+    <form class="controls" id="controls" aria-label="Options" autocomplete="off"></form>
+
+    <section class="result" aria-labelledby="result-title">
+        <div>
+            <h2 id="result-title">Your CSS</h2>
+            <p>Paste it into <b>Dashboard &gt; Branding &gt; Custom CSS code</b>, replacing what is there.</p>
+        </div>
+        <div class="buttons">
+            <button type="button" id="reset">Start over</button>
+            <button type="button" class="main" id="copy">Copy CSS</button>
+        </div>
+        <pre tabindex="0" aria-label="CSS to copy"><code id="css"></code></pre>
+    </section>
+</main>
+<p class="said" id="said" role="status"></p>
+<script type="module" src="builder/builder.js"></script>
+</body>
+</html>

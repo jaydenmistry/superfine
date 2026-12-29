@@ -1,0 +1,584 @@
+/* The theme builder page. Same look as the theme: black, white accent, glass only where something floats. */
+@font-face {
+    font-family: "International";
+    src: url("../fonts/International.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --raised: #1c1c1e;
+    --field: #2c2c2e;
+    --line: rgba(255, 255, 255, 0.1);
+    --dim: rgba(235, 235, 245, 0.64);
+    --side: 23.5rem;
+    font-family: "International", -apple-system, system-ui, sans-serif;
+    font-optical-sizing: auto;
+    line-height: 1.45;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #fff;
+    background: #000;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+button,
+textarea,
+input {
+    color: inherit;
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ---- Page ---- */
+
+.top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 1.125rem 1.5rem;
+}
+
+.top h1 {
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.top p {
+    color: var(--dim);
+}
+
+.top a {
+    margin-inline-start: auto;
+    color: #fff;
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--dim);
+}
+
+main {
+    display: grid;
+    grid-template-areas: "stage controls" "result controls";
+    grid-template-columns: minmax(0, 1fr) var(--side);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 1.75rem;
+    height: calc(100vh - 4rem);
+    height: calc(100dvh - 4rem);
+    min-height: 40rem;
+    padding: 0 1.5rem;
+}
+
+/* ---- Preview ---- */
+
+.stage {
+    display: flex;
+    flex-direction: column;
+    grid-area: stage;
+    min-height: 0;
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem 1rem;
+    padding: 0.25rem 0 0.875rem;
+}
+
+.bar.under {
+    padding: 0.875rem 0 0;
+}
+
+.bar p {
+    color: var(--dim);
+    font-size: 0.875rem;
+}
+
+.frame {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #0e0e10;
+    border-radius: 18px;
+}
+
+iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: #000;
+    border: 0;
+    transition: opacity 0.2s;
+}
+
+iframe.loading {
+    opacity: 0;
+}
+
+/* ---- Pickers ---- */
+
+.tabs {
+    display: inline-flex;
+    max-width: 100%;
+    padding: 3px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--raised);
+    border-radius: 99px;
+}
+
+.tabs button {
+    flex: none;
+    padding: 0.4rem 0.95rem;
+    color: var(--dim);
+    background: none;
+    border: 0;
+    border-radius: 99px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: color 0.15s, background 0.15s;
+}
+
+.tabs button:hover {
+    color: #fff;
+}
+
+.tabs button[aria-pressed="true"] {
+    color: #000;
+    background: #fff;
+}
+
+.tabs button:focus-visible {
+    outline-offset: -2px;
+}
+
+.tabs button[aria-pressed="true"]:focus-visible {
+    outline-color: #0a84ff;
+}
+
+.swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.swatches button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.75rem 0.35rem 0.45rem;
+    color: var(--dim);
+    background: none;
+    border: 0;
+    border-radius: 99px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.swatches button:hover {
+    color: #fff;
+}
+
+.swatches button[aria-pressed="true"] {
+    color: #fff;
+    background: var(--field);
+}
+
+.swatches i {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* ---- Options ---- */
+
+.controls {
+    grid-area: controls;
+    min-height: 0;
+    padding: 0 0.5rem 1rem 0.25rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+}
+
+legend {
+    padding: 0 0 0.5rem 0.25rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.125rem;
+    padding: 0.625rem 1rem;
+    background: var(--raised);
+}
+
+.row + .row {
+    border-top: 1px solid var(--line);
+}
+
+legend + .row {
+    border-radius: 16px 16px 0 0;
+}
+
+.row:last-child {
+    border-radius: 0 0 16px 16px;
+}
+
+legend + .row:last-child {
+    border-radius: 16px;
+}
+
+label.row {
+    cursor: pointer;
+}
+
+.row.tall {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.625rem 1rem;
+    padding-bottom: 0.875rem;
+}
+
+.text {
+    min-width: 0;
+    font-weight: 500;
+}
+
+.text small {
+    display: block;
+    color: var(--dim);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+output {
+    color: var(--dim);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.row .tabs {
+    grid-column: 1 / -1;
+    justify-self: start;
+    background: #000;
+}
+
+/* Switch */
+input[role="switch"] {
+    position: relative;
+    flex: none;
+    width: 3.125rem;
+    height: 1.875rem;
+    margin: 0;
+    appearance: none;
+    background: #48484c;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+input[role="switch"]::after {
+    content: "";
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s;
+}
+
+input[role="switch"]:checked {
+    background: #fff;
+}
+
+input[role="switch"]:checked::after {
+    background: #000;
+    transform: translateX(1.25rem);
+}
+
+/* Slider */
+input[type="range"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 1.5rem;
+    margin: 0;
+    appearance: none;
+    background: linear-gradient(90deg, #fff var(--at), rgba(255, 255, 255, 0.24) var(--at)) center / 100% 5px no-repeat;
+    border-radius: 99px;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    width: 1.375rem;
+    height: 1.375rem;
+    appearance: none;
+    background: #fff;
+    border: 4px solid var(--raised);
+    border-radius: 50%;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 0.875rem;
+    height: 0.875rem;
+    background: #fff;
+    border: 4px solid var(--raised);
+    border-radius: 50%;
+}
+
+/* Colors */
+.colors {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+}
+
+.colors button,
+.colors input {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+}
+
+.colors [aria-pressed="true"],
+.colors .chosen {
+    box-shadow: 0 0 0 3px var(--raised), 0 0 0 5px #fff;
+}
+
+.colors input {
+    appearance: none;
+    overflow: hidden;
+    background: conic-gradient(#ff453a, #ffd60a, #30d158, #0a84ff, #bf5af2, #ff453a);
+    cursor: pointer;
+}
+
+.colors input:not(.chosen)::-webkit-color-swatch {
+    opacity: 0;
+}
+
+.colors input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.colors input::-webkit-color-swatch {
+    border: 0;
+}
+
+/* ---- Result ---- */
+
+.result {
+    display: grid;
+    grid-area: result;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.625rem 1rem;
+    align-items: end;
+    padding: 1.125rem 0 1.25rem;
+}
+
+.result h2 {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+}
+
+.result p {
+    color: var(--dim);
+}
+
+.result b {
+    color: #fff;
+    font-weight: 600;
+}
+
+pre {
+    grid-column: 1 / -1;
+    max-height: 9.5rem;
+    margin: 0;
+    padding: 0.875rem 1.25rem;
+    overflow: auto;
+    background: var(--raised);
+    border-radius: 16px;
+    font: 0.875rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.buttons {
+    display: flex;
+    gap: 0.625rem;
+}
+
+.buttons button {
+    padding: 0.7rem 1.5rem;
+    background: var(--field);
+    border: 0;
+    border-radius: 99px;
+    font-weight: 600;
+    transition: transform 0.12s ease-out, opacity 0.2s;
+}
+
+.buttons .main {
+    color: #000;
+    background: #fff;
+}
+
+.buttons button:hover {
+    opacity: 0.88;
+}
+
+.buttons button:active {
+    transform: scale(0.97);
+}
+
+summary {
+    width: fit-content;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+details {
+    margin-bottom: 0.5rem;
+}
+
+details label {
+    display: block;
+    margin: 0.5rem 0;
+    color: var(--dim);
+}
+
+textarea {
+    width: 100%;
+    padding: 0.875rem 1.125rem;
+    background: var(--raised);
+    border: 0;
+    border-radius: 14px;
+    font: 0.875rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    resize: vertical;
+}
+
+.said {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    z-index: 2;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.8rem 1.4rem;
+    color: #000;
+    background: #fff;
+    border-radius: 99px;
+    font-weight: 600;
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+.said:empty {
+    display: none;
+}
+
+/* ---- Smaller windows: the preview stays in view while the options scroll under it ---- */
+
+@media (max-width: 1000px) {
+    main {
+        display: block;
+        height: auto;
+        min-height: 0;
+        padding: 0 1rem 2rem;
+    }
+
+    .stage {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 0.5rem 0 1rem;
+        background: linear-gradient(#000 94%, transparent);
+    }
+
+    .top {
+        padding: 1rem;
+    }
+
+    .frame {
+        flex: none;
+        height: 44vh;
+    }
+
+    .bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .bar .tabs {
+        flex: none;
+        max-width: none;
+    }
+
+    .swatches {
+        flex-wrap: nowrap;
+    }
+
+    .swatches button {
+        flex: none;
+    }
+
+    #theme-note {
+        display: none;
+    }
+
+    .controls {
+        padding: 0.75rem 0 0;
+        overflow: visible;
+    }
+
+    .result {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition-duration: 0.01ms !important;
+    }
+}
