@@ -82,6 +82,12 @@
     transform: scale(1.05);
 }
 
+/* On a computer switched to the TV layout, Jellyfin also grows the whole card. The ring does that job
+   here, and both together would cover the cards on either side. */
+.layout-tv .card.show-animation:focus > .cardBox {
+    transform: none;
+}
+
 .layout-tv .personCard .cardBox:not(.visualCardBox) .cardScalable {
     border-radius: 50% !important;
 }

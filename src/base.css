@@ -152,11 +152,11 @@ a[data-role="button"],
     }
 }
 
-/* Keyboard focus */
-a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-[tabindex="0"]:focus-visible,
+/* Keyboard focus. TVs have their own highlight, in tv.css. */
+:root:not(.layout-tv) a:focus-visible,
+:root:not(.layout-tv) button:focus-visible,
+:root:not(.layout-tv) select:focus-visible,
+:root:not(.layout-tv) [tabindex="0"]:focus-visible,
 .MuiButtonBase-root.Mui-focusVisible {
     outline: 2px solid var(--sf-text) !important;
     outline-offset: 2px;

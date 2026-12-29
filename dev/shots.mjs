@@ -18,6 +18,9 @@ const DEVICES = {
         userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' },
     legacy: { width: 1440, height: 900, layout: 'desktop-legacy' },
     tablet: { width: 1024, height: 768, layout: 'modern' },
+    // A recent TV: same layout in a current browser
+    'tv-new': { width: 1920, height: 1080, layout: 'tv',
+        userAgent: 'Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.270 Safari/537.36 WebAppManager' },
     tv: { width: 1920, height: 1080, layout: 'tv', binary: process.env.CHROME_TV,
         userAgent: 'Mozilla/5.0 (SMART-TV; LINUX; Tizen 5.5) AppleWebKit/537.36 (KHTML, like Gecko) Version/5.5 TV Safari/537.36 Chrome/69.0.3497.106' }
 };
@@ -46,7 +49,7 @@ const PAGES = {
     login: { path: 'login', loggedOut: true, ready: '#loginPage:not(.hide)' },
     home: { path: 'home', ready: '#homeTab .card' },
     'home-hover': { path: 'home', ready: '#homeTab .card', on: ['desktop'], act: page => page.hover('#homeTab .section1 .card, #homeTab .card[data-positionticks]', 1) },
-    remote: { path: 'home', ready: '#homeTab .card', on: ['tv'], act: async page => {
+    remote: { path: 'home', ready: '#homeTab .card', on: ['tv', 'tv-new'], act: async page => {
         for (const [key, code] of [['ArrowDown', 40], ['ArrowRight', 39], ['ArrowRight', 39]]) { await page.key(key, code); await wait(250); }
     } },
     movies: { path: `movies?topParentId=${view('Movies')}&collectionType=movies`, ready: '.card' },
