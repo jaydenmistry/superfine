@@ -8,8 +8,7 @@
 //
 // Images go to .dev/shots/. Failed requests, script errors and sideways overflow are printed.
 import { mkdir, writeFile } from 'node:fs/promises';
-import { launch } from './browser.mjs';
-import { DEVICES, PAGES, openPage } from './pages.mjs';
+import { DEVICES, PAGES, launchFor, openPage, pagesFor } from './pages.mjs';
 
 const OUT = new URL('../.dev/shots/', import.meta.url);
 const args = process.argv.slice(2);
@@ -18,14 +17,15 @@ const only = option('only') ? option('only').split(',') : null;
 const theme = option('theme');
 const tag = option('tag') || theme;
 const chosen = Object.keys(DEVICES).filter(name => args.includes(name));
-const devices = chosen.length ? chosen : Object.keys(DEVICES).filter(name => name !== 'legacy');
+const devices = chosen.length ? chosen : Object.keys(DEVICES).filter(name => name !== 'legacy' && !DEVICES[name].engine);
 
 await mkdir(OUT, { recursive: true });
 
 async function capture(browser, device, name) {
     const { page, found } = await openPage(browser, device, name, { theme, css: option('css') });
     await writeFile(new URL(`${device}-${name}${tag && `@${tag}`}.png`, OUT), await page.shot());
-    const overflow = await page.run('(() => { const x = scrollX; scrollTo(9999, scrollY); const moved = scrollX - x; scrollTo(x, scrollY); return moved; })()');
+    // Firefox and WebKit let a script scroll what a person cannot, so there it only counts if the page allows it
+    const overflow = await page.run('(() => { if (getComputedStyle(document.body).overflowX === "hidden" && !window.chrome) return 0; const x = scrollX; scrollTo(9999, scrollY); const moved = scrollX - x; scrollTo(x, scrollY); return moved; })()');
     const notes = [...new Set(page.problems)];
     if (!found) notes.unshift(`never saw ${PAGES[name].ready}`);
     if (overflow > 0) notes.push(`page scrolls sideways by ${overflow}px`);
@@ -33,13 +33,13 @@ async function capture(browser, device, name) {
     return notes.map(note => `${device}-${name}: ${note}`);
 }
 
-// Tabs in one browser share a login, so logged-out pages get a browser of their own.
+// Tabs in one browser share a login, so each person, and nobody, gets a browser of their own.
 const jobs = devices.flatMap(device => {
-    const names = Object.keys(PAGES).filter(name => (!only || only.includes(name)) && (!PAGES[name].on || PAGES[name].on.includes(device)));
-    return [names.filter(name => PAGES[name].loggedOut), names.filter(name => !PAGES[name].loggedOut)].filter(queue => queue.length).map(queue => ({ device, queue }));
+    const who = name => (PAGES[name].loggedOut ? 'nobody' : PAGES[name].as ? 'more' : 'dev');
+    return Object.values(Object.groupBy(pagesFor(device).filter(name => !only || only.includes(name)), who)).map(queue => ({ device, queue }));
 });
 const reports = await Promise.all(jobs.map(async ({ device, queue }) => {
-    const browser = await launch(DEVICES[device].binary ?? process.env.CHROME);
+    const browser = await launchFor(device);
     const notes = [];
     const worker = async () => {
         while (queue.length) {

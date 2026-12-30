@@ -98,9 +98,10 @@ export async function launch(binary = process.env.CHROME) {
                 const { data } = await send('Page.captureScreenshot', { format, quality });
                 return Buffer.from(data, 'base64');
             },
+            move: (x, y) => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }),
             async hover(selector, index = 0) {
                 const box = await page.run(`(() => { const r = document.querySelectorAll(${JSON.stringify(selector)})[${index}]?.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; })()`);
-                if (box) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box[0], y: box[1] });
+                if (box) await page.move(...box);
                 return Boolean(box);
             },
             async click(selector, index = 0) {

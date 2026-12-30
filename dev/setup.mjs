@@ -1,4 +1,4 @@
-// Set up the throwaway server: user, libraries, watch history and the theme import. Safe to re-run.
+// Set up the throwaway server: two users, libraries, Live TV, watch history and the theme import. Safe to re-run.
 import { readdir, readFile } from 'node:fs/promises';
 
 const BASE = process.argv[2] ?? 'http://127.0.0.1:8097';
@@ -43,17 +43,37 @@ const user = session.User.Id;
 
 // Libraries, with every internet lookup turned off
 const existing = (await api('GET', '/Library/VirtualFolders')).map(folder => folder.Name);
-for (const [name, kind, path] of [['Movies', 'movies', 'movies'], ['Shows', 'tvshows', 'shows'], ['Music', 'music', 'music']]) {
+const SIMPLE = [['Movies', 'movies', 'movies'], ['Shows', 'tvshows', 'shows'], ['Music', 'music', 'music']];
+const MORE = [['Books', 'books', 'books'], ['Other', 'homevideos', 'other'], ['Custom', 'mixed', 'custom']];
+for (const [name, kind, path] of [...SIMPLE, ...MORE]) {
     if (existing.includes(name)) continue;
     const none = Type => ({ Type, MetadataFetchers: [], ImageFetchers: [], MetadataFetcherOrder: [], ImageFetcherOrder: [] });
     await api('POST', `/Library/VirtualFolders?name=${name}&collectionType=${kind}&refreshLibrary=false`, {
         LibraryOptions: {
-            Enabled: true, EnableRealtimeMonitor: false, EnableTrickplayImageExtraction: false, EnableChapterImageExtraction: false,
+            Enabled: true, EnablePhotos: true, EnableRealtimeMonitor: false, EnableTrickplayImageExtraction: false, EnableChapterImageExtraction: false,
             PathInfos: [{ Path: `/media/${path}` }],
             TypeOptions: ['Movie', 'Series', 'Season', 'Episode', 'MusicAlbum', 'MusicArtist', 'Audio'].map(none)
         }
     });
 }
+
+async function runTask(key) {
+    const find = async () => (await api('GET', '/ScheduledTasks')).find(task => task.Key === key);
+    await api('POST', `/ScheduledTasks/Running/${(await find()).Id}`);
+    for (let i = 0; i < 120; i++) {
+        await wait(500);
+        if ((await find()).State === 'Idle' && i > 2) return;
+    }
+    throw new Error(`${key} did not finish`);
+}
+
+// Two people: "dev" sees movies, shows and music. "more" (password: dev) also has Live TV, books, collections and the rest.
+const folders = await api('GET', '/Library/VirtualFolders');
+await api('POST', `/Users/${user}/Policy`, { ...session.User.Policy, EnableAllFolders: false, EnableLiveTvAccess: false, EnabledFolders: folders.filter(f => SIMPLE.some(([name]) => name === f.Name)).map(f => f.ItemId) });
+const users = await api('GET', '/Users');
+const more = users.find(u => u.Name === 'more') ?? await api('POST', '/Users/New', { Name: 'more', Password: 'dev' });
+await api('POST', `/Users/${more.Id}/Policy`, { ...more.Policy, IsAdministrator: true, IsHidden: true, EnableAllFolders: true, EnableLiveTvAccess: true, EnableLiveTvManagement: true, EnableCollectionManagement: true });
+
 await api('POST', '/Library/Refresh');
 for (let i = 0; i < 120; i++) {
     await wait(500);
@@ -82,6 +102,21 @@ for (const file of await readdir(PEOPLE)) {
     const person = people.find(p => p.Name === file.replace('.jpg', ''));
     if (person && !person.ImageTags?.Primary) await api('POST', `/Items/${person.Id}/Images/Primary`, (await readFile(new URL(encodeURIComponent(file), PEOPLE))).toString('base64'), 'image/jpeg');
 }
+
+// Live TV: made-up channels, a guide about today, one recording to come and one series to record
+const liveTv = await api('GET', '/System/Configuration/livetv');
+if (!liveTv.TunerHosts?.length) await api('POST', '/LiveTv/TunerHosts', { Type: 'm3u', Url: '/media/livetv/channels.m3u', FriendlyName: 'Test channels', AllowHWTranscoding: true, AllowStreamSharing: true });
+if (!liveTv.ListingProviders?.length) await api('POST', '/LiveTv/ListingProviders?validateListings=false&validateLogin=false', { Type: 'xmltv', Path: '/media/livetv/guide.xml', EnableAllTuners: true });
+await runTask('RefreshGuide');
+const { Items: programs } = await api('GET', `/LiveTv/Programs?userId=${more.Id}&hasAired=false&isAiring=false&limit=400&sortBy=StartDate`);
+const defaults = program => api('GET', `/LiveTv/Timers/Defaults?programId=${program.Id}`);
+if (!(await api('GET', '/LiveTv/Timers')).Items.length) await api('POST', '/LiveTv/Timers', await defaults(programs.find(p => p.Name === 'Vega Nine')));
+if (!(await api('GET', '/LiveTv/SeriesTimers')).Items.length) await api('POST', '/LiveTv/SeriesTimers', await defaults(programs.find(p => p.Name === 'The Ice Road')));
+
+// A collection and a playlist
+const mine = async type => (await api('GET', `/Items?userId=${more.Id}&recursive=true&includeItemTypes=${type}`)).Items;
+if (!(await mine('BoxSet')).length) await api('POST', `/Collections?name=${encodeURIComponent('Night Shift')}&ids=${['Vega Nine', 'Night Market', 'Red Meridian', 'Low Orbit'].map(name => byName(name).Id)}`);
+if (!(await mine('Playlist')).length) await api('POST', '/Playlists', { Name: 'Rainy Day', UserId: more.Id, IsPublic: false, MediaType: 'Video', Ids: ['Paper Lanterns', 'Moon Jelly', 'The Long Quiet'].map(name => byName(name).Id) });
 
 await api('POST', '/System/Configuration/branding', { LoginDisclaimer: '', CustomCss: IMPORT, SplashscreenEnabled: false });
 console.log(`Jellyfin ${info.Version} ready at ${BASE} (dev / dev): ${movies.length} movies, ${episodes.length} episodes, ${people.length} people`);
