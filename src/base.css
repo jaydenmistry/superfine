@@ -14,6 +14,11 @@ html,
     color: var(--c-text);
 }
 
+/* Jellyfin shrinks everything to 82% on iPhones and iPads. Every size here is made for 100%. */
+html:not(.layout-tv) {
+    font-size: 100% !important;
+}
+
 html,
 .backgroundContainer,
 .nowPlayingPlaylist,
@@ -67,9 +72,11 @@ h3,
     text-decoration-color: var(--c-faint);
 }
 
-.button-link:hover {
-    color: var(--c-text) !important;
-    text-decoration-color: currentColor;
+@media (hover: hover) {
+    .button-link:hover {
+        color: var(--c-text) !important;
+        text-decoration-color: currentColor;
+    }
 }
 
 /* Buttons: white for the main action, dark gray for the rest */
@@ -87,10 +94,12 @@ a[data-role="button"],
     transition: background 0.2s, transform 0.12s ease-out, opacity 0.2s;
 }
 
-.raised:hover,
-.MuiButton-contained:hover {
-    background: var(--c-field-hover);
-    box-shadow: none;
+@media (hover: hover) {
+    .raised:hover,
+    .MuiButton-contained:hover {
+        background: var(--c-field-hover);
+        box-shadow: none;
+    }
 }
 
 .raised:active,
@@ -104,18 +113,32 @@ a[data-role="button"],
     padding: 0.85em 1.4em;
 }
 
+/* Jellyfin turns these white when they have focus, and leaves the text white too. The ring below shows focus instead. */
+.raised:focus,
+.fab:focus,
+a[data-role="button"]:focus {
+    color: var(--c-text);
+    background: var(--c-field-hover);
+}
+
 .button-submit,
 .raised.button-submit,
 .raised.button-submit:focus,
-.MuiButton-containedPrimary,
-.MuiButton-containedPrimary:hover {
+.MuiButton-containedPrimary {
     background: var(--c-accent);
     color: var(--c-on-accent);
 }
 
-.button-submit:hover,
-.MuiButton-containedPrimary:hover {
-    opacity: 0.88;
+@media (hover: hover) {
+    .MuiButton-containedPrimary:hover {
+        background: var(--c-accent);
+        color: var(--c-on-accent);
+    }
+
+    .button-submit:hover,
+    .MuiButton-containedPrimary:hover {
+        opacity: 0.88;
+    }
 }
 
 .button-delete,
@@ -125,8 +148,10 @@ a[data-role="button"],
     color: var(--c-danger);
 }
 
-.button-delete:hover {
-    background: rgba(255, 69, 58, 0.28);
+@media (hover: hover) {
+    .button-delete:hover {
+        background: rgba(255, 69, 58, 0.28);
+    }
 }
 
 .button-flat,
@@ -339,11 +364,16 @@ progress::-moz-progress-bar {
     transition: background 0.12s;
 }
 
-.actionSheetMenuItem:hover,
 .actionSheetMenuItem:focus,
-.MuiMenuItem-root:hover,
 .MuiMenuItem-root.Mui-focusVisible {
     background: var(--c-hover) !important;
+}
+
+@media (hover: hover) {
+    .actionSheetMenuItem:hover,
+    .MuiMenuItem-root:hover {
+        background: var(--c-hover) !important;
+    }
 }
 
 .actionSheetMenuItem:active,
@@ -386,9 +416,16 @@ progress::-moz-progress-bar {
 }
 
 .dialog-fullscreen,
-.dialog-fullscreen-lowres,
 .MuiDialog-paperFullScreen {
     border-radius: 0 !important;
+}
+
+/* In a small window, Jellyfin makes these fill it. */
+@media (max-width: 80em), (max-height: 45em) {
+    .dialog-fixedSize,
+    .dialog-fullscreen-lowres {
+        border-radius: 0 !important;
+    }
 }
 
 .formDialogHeader:not(.formDialogHeader-clear),
@@ -441,9 +478,14 @@ progress::-moz-progress-bar {
     border-color: transparent !important;
 }
 
-.listItem:hover,
 .listItem:focus {
     background: var(--c-hover);
+}
+
+@media (hover: hover) {
+    .listItem:hover {
+        background: var(--c-hover);
+    }
 }
 
 .listItemBodyText {
@@ -454,6 +496,12 @@ progress::-moz-progress-bar {
 .listItemBodyText-nowrap + .listItemBodyText {
     color: var(--c-dim);
     font-size: 0.875rem;
+}
+
+/* In playlists Jellyfin marks titles as the small print. */
+.listItem[data-playlistitemid] .listItemBodyText:first-child {
+    color: var(--c-text);
+    font-size: 0.9375rem;
 }
 
 .paperList,
@@ -471,6 +519,17 @@ progress::-moz-progress-bar {
 
 .collapseContent {
     background: transparent;
+}
+
+/* On a touch screen a tap counts as hovering until the next tap, so Jellyfin's own hover colors would stick. */
+@media (hover: none) {
+    .raised:not(.button-submit):not(.button-delete):hover {
+        background: var(--c-field);
+    }
+
+    .listItem:hover {
+        background: transparent;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

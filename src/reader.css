@@ -1,0 +1,54 @@
+/* Books, comics and PDFs */
+
+/* The bars lie on top of the page, so the words need something to disappear behind. */
+.bookOsdRow {
+    color: var(--c-text);
+    background: var(--c-menu);
+    -webkit-backdrop-filter: blur(40px) saturate(1.8);
+    backdrop-filter: blur(40px) saturate(1.8);
+}
+
+/* Table of contents. On phones Jellyfin colors the list like the page of the book, but not the window around it. */
+#dialogToc {
+    background: var(--c-raised);
+}
+
+#dialogToc .toc {
+    padding: 0.25rem 2.25rem 2rem;
+    background: transparent !important;
+}
+
+#dialogToc .toc li {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#dialogToc .toc li ul li {
+    font-weight: 400;
+}
+
+#dialogToc .toc li a {
+    display: block;
+    padding: 0.5rem 0;
+    color: var(--c-text) !important;
+}
+
+#dialogToc .toc li a:hover {
+    color: var(--c-dim) !important;
+}
+
+#dialogToc .bookplayerButtonIcon {
+    color: var(--c-text);
+}
+
+#comicsPlayer .swiper-pagination {
+    padding: 0.2rem 0.7rem;
+    color: #fff;
+    background: rgba(28, 28, 30, 0.82);
+    border-radius: 99px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-feature-settings: "tnum";
+    text-shadow: none;
+}

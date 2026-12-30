@@ -1,0 +1,128 @@
+/* Live TV: guide, channels and recording. TVs use this too, so it keeps to CSS that a 2020 TV knows. */
+
+/* Guide */
+.guide-channelHeaderCell,
+.channelPrograms,
+.programCell {
+    border-color: var(--c-line);
+}
+
+.channelHeaderCell,
+.guide-channelTimeslotHeader,
+.timeslotHeaders {
+    background: var(--c-bg);
+}
+
+.timeslotHeaders {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Jellyfin leaves out the margin that the rows below have, so the times sit left of the programs they belong to. */
+.tvGuideHeader {
+    box-sizing: border-box;
+    padding-right: var(--sf-gutter);
+    padding-left: var(--sf-gutter);
+}
+
+/* On now, unless the guide is set to color programs by kind */
+.programCell-active:not(:focus):not(.programCell-sports):not(.programCell-movie):not(.programCell-kids):not(.programCell-news) {
+    background: var(--c-hover) !important;
+}
+
+.programCell-sports,
+.programCell-movie,
+.programCell-kids,
+.programCell-news {
+    color: #fff;
+}
+
+.guideProgramNameText,
+.guideChannelNumber {
+    font-weight: 500;
+}
+
+/* New, live and premiere. These colors are solid so they also read on a program picked with a remote. */
+.guideProgramIndicator {
+    margin: 0 0.5rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+}
+
+.newTvProgram {
+    color: #fff;
+    background: #545458;
+}
+
+.liveTvProgram {
+    color: #fff;
+    background: #d92f26;
+}
+
+.premiereTvProgram {
+    color: var(--c-on-accent);
+    background: var(--c-accent);
+}
+
+.repeatTvProgram {
+    color: #fff;
+    background: #3a3a3c;
+}
+
+/*
+ * Channel logos have no background of their own, and some are black. On their cards a soft light behind the logo
+ * makes any color readable. In the guide they are too small for that, so there they get a hairline edge.
+ */
+.card[data-type="TvChannel"] .cardPadder,
+.card[data-type="TvChannel"] .cardImageContainer.defaultCardBackground {
+    background: radial-gradient(ellipse at center, #5c5c62, #29292c 82%);
+}
+
+.card[data-type="TvChannel"] .cardImageContainer:not(.defaultCardBackground) {
+    background-color: transparent;
+}
+
+.card[data-type="TvChannel"] .cardDefaultText {
+    color: #fff;
+}
+
+.guideChannelImage {
+    filter: drop-shadow(0 0 0.6px var(--c-logo-edge));
+}
+
+/* The name of a channel that has no logo */
+.cardImageContainer > .cardDefaultText {
+    padding: 0 0.6rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* Record buttons */
+.recordingButton {
+    justify-content: center;
+}
+
+.recordingButton .buttonText {
+    margin-inline-start: 0.5rem;
+}
+
+.recordingIcon-active,
+.timerIcon,
+.seriesTimerIcon,
+.timerIndicator {
+    color: var(--c-danger) !important;
+}
+
+.seriesTimerIcon-inactive,
+.timerIndicator-inactive {
+    color: var(--c-dim) !important;
+}
+
+.recordingDialog-img {
+    border-radius: var(--sf-radius);
+}

@@ -1,4 +1,4 @@
-/* Login, search, settings and Live TV */
+/* Login, search and settings */
 
 /* Login: just the form, in the middle of a black page */
 :root:has(#loginPage:not(.hide)) .MuiAppBar-root {
@@ -8,10 +8,16 @@
 #loginPage {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    box-sizing: border-box;
     min-height: 100vh;
-    margin-top: calc(-1 * var(--sf-nav));
+    min-height: 100dvh;
     padding: 2rem 0 !important;
+}
+
+/* Centered by its margins: when the window is too short for the form, it starts at the top instead of above it. */
+#loginPage > .padded-left {
+    flex: none;
+    margin: auto !important;
 }
 
 #loginPage.hide {
@@ -51,6 +57,11 @@
 
 #loginPage #divUsers .card {
     width: 9rem !important;
+}
+
+.layout-mobile #loginPage #divUsers .card {
+    width: 33.33% !important;
+    max-width: 9rem;
 }
 
 #loginPage #divUsers .cardBox {
@@ -189,21 +200,4 @@
     color: var(--c-faint);
     font-size: 0.8125rem;
     text-align: center;
-}
-
-/* Live TV guide */
-.guide-channelHeaderCell,
-.channelPrograms,
-.programCell {
-    border-color: var(--c-line);
-}
-
-.channelHeaderCell,
-.guide-channelTimeslotHeader,
-.timeslotHeaders {
-    background: var(--c-bg);
-}
-
-.programCell-active {
-    background: var(--c-hover) !important;
 }

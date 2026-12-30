@@ -1,12 +1,16 @@
 /*
  * Library tiles on the home page: Superfine's own pictures, with the library's name set in the theme's font.
  * --sf-library-tiles: none goes back to the pictures Jellyfin makes, or your own if you have uploaded some.
+ *
+ * Mixed libraries do not say what they hold, so the base rules go by the kind of card and give those a general picture.
  */
-.homeSectionsContainer .card[data-collectiontype] .cardBox {
+.homeSectionsContainer .card[data-type="CollectionFolder"] .cardBox,
+.homeSectionsContainer .card[data-type="UserView"] .cardBox {
     position: relative;
 }
 
-.homeSectionsContainer .card[data-collectiontype] .cardScalable::after {
+.homeSectionsContainer .card[data-type="CollectionFolder"] .cardScalable::after,
+.homeSectionsContainer .card[data-type="UserView"] .cardScalable::after {
     content: "";
     position: absolute;
     top: 0;
@@ -60,12 +64,14 @@
     background-image: linear-gradient(20deg, rgba(0, 0, 0, 0.6), transparent 55%), url("tiles/playlists.webp");
 }
 
-.homeSectionsContainer .card[data-collectiontype] .cardOverlayContainer {
+.homeSectionsContainer .card[data-type="CollectionFolder"] .cardOverlayContainer,
+.homeSectionsContainer .card[data-type="UserView"] .cardOverlayContainer {
     z-index: 1;
 }
 
 /* The name moves from below the tile onto it. */
-.homeSectionsContainer .card[data-collectiontype] .cardText {
+.homeSectionsContainer .card[data-type="CollectionFolder"] .cardText,
+.homeSectionsContainer .card[data-type="UserView"] .cardText {
     position: absolute;
     right: 3.25rem;
     bottom: 0.875rem;
@@ -81,32 +87,38 @@
     pointer-events: none;
 }
 
-.homeSectionsContainer .card[data-collectiontype] .cardText > .textActionButton {
+.homeSectionsContainer .card[data-type="CollectionFolder"] .cardText > .textActionButton,
+.homeSectionsContainer .card[data-type="UserView"] .cardText > .textActionButton {
     color: #fff;
     font-weight: 800;
 }
 
-.layout-mobile .homeSectionsContainer .card[data-collectiontype] .cardText {
+.layout-mobile .homeSectionsContainer .card[data-type="CollectionFolder"] .cardText,
+.layout-mobile .homeSectionsContainer .card[data-type="UserView"] .cardText {
     bottom: 0.625rem;
     left: 0.875rem;
     font-size: 1.375rem;
 }
 
 /* The small play button would sit on top of the name. Opening the library is what these are for. */
-.homeSectionsContainer .card[data-collectiontype] .cardOverlayFab-primary {
+.homeSectionsContainer .card[data-type="CollectionFolder"] .cardOverlayFab-primary,
+.homeSectionsContainer .card[data-type="UserView"] .cardOverlayFab-primary {
     display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .layout-desktop .homeSectionsContainer .card[data-collectiontype]:hover .cardScalable {
+    .layout-desktop .homeSectionsContainer .card[data-type="CollectionFolder"]:hover .cardScalable,
+    .layout-desktop .homeSectionsContainer .card[data-type="UserView"]:hover .cardScalable {
         transform: none;
     }
 
-    .layout-desktop .homeSectionsContainer .card[data-collectiontype] .cardBox {
+    .layout-desktop .homeSectionsContainer .card[data-type="CollectionFolder"] .cardBox,
+    .layout-desktop .homeSectionsContainer .card[data-type="UserView"] .cardBox {
         transition: transform 0.35s var(--sf-ease);
     }
 
-    .layout-desktop .homeSectionsContainer .card[data-collectiontype]:hover .cardBox {
+    .layout-desktop .homeSectionsContainer .card[data-type="CollectionFolder"]:hover .cardBox,
+    .layout-desktop .homeSectionsContainer .card[data-type="UserView"]:hover .cardBox {
         transform: scale(var(--sf-hover-scale));
     }
 }

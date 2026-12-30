@@ -73,6 +73,7 @@
     --c-on-accent: var(--sf-on-accent, #000);
     --c-shadow: rgba(0, 0, 0, 0.75);
     --c-white-picture: none; /* filter for Jellyfin's few pictures that are drawn in white */
+    --c-logo-edge: rgba(255, 255, 255, 0.5); /* hairline that keeps dark channel logos visible in the guide */
 }
 
 [data-theme="wmc"] {
@@ -140,6 +141,7 @@
     --c-on-accent: var(--sf-on-accent, #fff);
     --c-shadow: rgba(0, 0, 0, 0.32);
     --c-white-picture: invert(1);
+    --c-logo-edge: rgba(0, 0, 0, 0.5);
 }
 
 [data-theme="appletv"] {
@@ -152,10 +154,14 @@
     --c-field-hover: #c5c5cd;
 }
 
-/* Sizes, motion and type, the same in every color */
+/*
+ * Sizes, motion and type, the same in every color. env() is the part of the screen that a phone's notch,
+ * rounded corners or home bar take up; it is 0 everywhere else. TVs set their own gutter and bar in tv.css.
+ */
 :root {
-    --sf-gutter: 3.3%;
-    --sf-nav: 4.25rem;
+    --sf-gutter: max(3.3%, env(safe-area-inset-left), env(safe-area-inset-right));
+    --sf-gutter-phone: max(5%, env(safe-area-inset-left), env(safe-area-inset-right));
+    --sf-nav: calc(4.25rem + env(safe-area-inset-top));
     --sf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     --sf-font: "International", -apple-system, "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", system-ui, sans-serif;
     --c-danger: #ff453a;

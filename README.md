@@ -46,7 +46,9 @@ Everyone on your server can pick their own in **Settings > Display > Theme**. No
 | **Lyrics** in large type, over the album's own colors<br><br><img src="docs/lyrics.webp" alt="Lyrics page"> | **Spoiler guard** blurs episodes you have not started until you point at them (off by default)<br><br><img src="docs/spoilers.webp" alt="Episode list with later episodes blurred"> |
 | **Your posters behind the sign-in page**, once you turn on **Dashboard > Branding > Enable the splash screen image**<br><br><img src="docs/login.webp" alt="Sign-in page"> | **Full-screen artwork on TVs**, once you turn on **Settings > Display > Backdrops** on the TV<br><br><img src="docs/tv.webp" alt="Movie page on a TV"> |
 
-It also draws its own pictures for your libraries, matches Jellyfin's icons and subtitles to the rest of the interface, and works with a keyboard and with right-to-left languages.
+Jellyfin picks the sign-in posters itself: movies and shows rated PG-13 or lower, plus anything without a rating. Anyone who can open your sign-in page can see them. To choose the picture yourself, use **Upload Custom Image** on the same page.
+
+Superfine also covers Live TV and the book and comic readers, draws its own pictures for your libraries, matches Jellyfin's icons and subtitles to the rest of the interface, and works with a keyboard and with right-to-left languages.
 
 ![On a phone](docs/phone.webp)
 
@@ -57,6 +59,7 @@ It also draws its own pictures for your libraries, matches Jellyfin's icons and 
 | Jellyfin 12, in its default (Modern) layout | Yes |
 | Phones and tablets | Yes, in the browser and in Jellyfin's Android and iOS apps |
 | LG and Samsung TVs | Yes. The TV layout is tested in Chromium 69, the browser inside Samsung TVs from 2020 |
+| Browsers | Tested in Chrome, in Firefox and in WebKit, the engine inside Safari |
 | Apps with their own interface: Android TV, Apple TV, Roku, Swiftfin | No, they do not load custom CSS |
 | The admin dashboard | No, Jellyfin does not load custom CSS there |
 
@@ -108,10 +111,11 @@ npm install
 npm run watch                          # rebuilds superfine.css when src/ changes
 dev/start.sh path/to/SF-Pro.ttf        # test server with a made-up library, at http://127.0.0.1:8097 (dev / dev)
 CHROME=/path/to/chrome npm run shots   # screenshots of every page, on every screen size
+dev/other-browsers.sh                  # the same in Firefox and WebKit, as a Mac and as an iPhone
 CHROME=/path/to/chrome npm run snapshot   # refresh the pages in the theme builder's preview
 ```
 
-The test server needs Docker and [uv](https://docs.astral.sh/uv/). Your working copy is mounted inside it, so rebuilding and refreshing is enough to see a change.
+The test server needs Docker and [uv](https://docs.astral.sh/uv/). Your working copy is mounted inside it, so rebuilding and refreshing is enough to see a change. Sign in as `more` (password `dev`) for Live TV, books, home videos, collections and playlists.
 
 The TV layout has to work in Chromium 69, so the build stops if `src/tv.css` uses CSS that browser does not support. Set `CHROME_TV` to a Chromium 69 binary to test it for real.
 

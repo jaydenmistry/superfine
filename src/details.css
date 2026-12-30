@@ -186,9 +186,11 @@
     display: none !important;
 }
 
-.detailButton:hover {
-    color: var(--c-text);
-    background: var(--c-glass-hover);
+@media (hover: hover) {
+    .detailButton:hover {
+        color: var(--c-text);
+        background: var(--c-glass-hover);
+    }
 }
 
 .detailButton:active {
@@ -210,8 +212,10 @@
     box-shadow: none;
 }
 
-.detailButton.btnPlay:hover {
-    opacity: 0.88;
+@media (hover: hover) {
+    .detailButton.btnPlay:hover {
+        opacity: 0.88;
+    }
 }
 
 /* The label comes from the button's tooltip, so it is already in the right language. */
@@ -338,8 +342,10 @@
     text-decoration: none;
 }
 
-.itemExternalLinks > .button-link:hover {
-    background: var(--c-press);
+@media (hover: hover) {
+    .itemExternalLinks > .button-link:hover {
+        background: var(--c-press);
+    }
 }
 
 /* Credits and tracks */
@@ -372,8 +378,10 @@
     text-decoration: none;
 }
 
-.detailsGroupItem .button-link:hover {
-    text-decoration: underline;
+@media (hover: hover) {
+    .detailsGroupItem .button-link:hover {
+        text-decoration: underline;
+    }
 }
 
 .trackSelections {
@@ -456,6 +464,12 @@
     border-radius: 50%;
 }
 
+/* It sits on a picture, so it keeps its dark backing when you point at it. */
+.listItemImage .listItemImageButton:hover:not(:disabled) {
+    background: rgba(20, 20, 22, 0.8);
+    transform: none;
+}
+
 /* On desktop the artwork is the picture, so the poster would only repeat it. */
 .layout-desktop .detailImageContainer .card {
     display: none;
@@ -528,6 +542,30 @@
     background: linear-gradient(rgba(var(--c-bg-rgb), 0.72), var(--c-bg) 85%);
 }
 
+/* A channel's programs and the contents of a collection sit in the text column, which already has its margin. */
+[dir] .detailSection .padded-left,
+[dir] .detailSection .padded-right {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+/* A channel's logo, with the same light behind it as in the list of channels */
+#itemDetailPage:has(.programGuideSection:not(.hide)) .detailImageContainer .cardPadder {
+    background: radial-gradient(ellipse at center, #5c5c62, #29292c 82%);
+}
+
+#itemDetailPage:has(.programGuideSection:not(.hide)) .detailImageContainer .cardImageContainer {
+    background-color: transparent;
+}
+
+/* No picture: an icon instead of an empty square. Jellyfin has none here for collections and audiobooks. */
+.detailImageContainer .cardImageContainer[data-src=""]:empty::before {
+    content: "\e410";
+    color: var(--c-faint);
+    font-family: "International Symbols", "Material Icons";
+    font-size: 5rem;
+}
+
 /* ---------- Phones ---------- */
 
 .layout-mobile .itemBackdrop {
@@ -562,7 +600,7 @@
     right: auto;
     width: 72vw;
     height: 6rem;
-    margin: -8.5rem 5% 0;
+    margin: -8.5rem var(--sf-gutter-phone) 0;
     background-position: var(--sf-page-align) bottom;
 }
 
@@ -571,7 +609,7 @@
 }
 
 .layout-mobile .detailRibbon {
-    padding: 0 5%;
+    padding: 0 var(--sf-gutter-phone);
     background: none;
 }
 
@@ -610,8 +648,28 @@
     flex: 1 0 100%;
 }
 
+/* Jellyfin leaves room here for the poster, which is not shown on phones. */
+.layout-mobile [dir] .mainDetailButtons {
+    padding: 0;
+}
+
+/* A phone on its side has room for one row of buttons, and less of it for the logo. */
+@media (min-width: 32em) {
+    .layout-mobile .mainDetailButtons {
+        justify-content: var(--sf-page-align);
+    }
+
+    .layout-mobile .detailButton.btnPlay {
+        flex: none;
+    }
+
+    .layout-mobile .detailLogo {
+        max-width: 24rem;
+    }
+}
+
 .layout-mobile .detailPagePrimaryContent {
-    padding: 1.25rem 5% 0;
+    padding: 1.25rem var(--sf-gutter-phone) 0 !important;
 }
 
 /* Description first, then credits and tracks */
@@ -649,7 +707,7 @@
 
 /* People, albums and other pages with a picture instead of a backdrop */
 .layout-mobile .itemBackdrop:not([style*="url"]) ~ .detailPageWrapperContainer .detailImageContainer .card,
-.layout-mobile #itemDetailPage:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) .detailImageContainer .card {
+.layout-mobile #itemDetailPage:is(:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)), :has(.programGuideSection:not(.hide))) .detailImageContainer .card {
     display: block;
     position: static;
     float: none;
@@ -659,7 +717,14 @@
     filter: none;
 }
 
-.layout-mobile #itemDetailPage:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) {
+@media (min-width: 32em) {
+    .layout-mobile .itemBackdrop:not([style*="url"]) ~ .detailPageWrapperContainer .detailImageContainer .card,
+    .layout-mobile #itemDetailPage:is(:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)), :has(.programGuideSection:not(.hide))) .detailImageContainer .card {
+        width: 9.5rem;
+    }
+}
+
+.layout-mobile #itemDetailPage:is(:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)), :has(.programGuideSection:not(.hide))) {
     .itemBackdrop {
         height: calc(var(--sf-nav) + 1rem);
         background: var(--c-bg) !important;
@@ -682,6 +747,6 @@
 
 /* With a centered picture, the text under it is centered too. */
 .layout-mobile .itemBackdrop:not([style*="url"]) ~ .detailPageWrapperContainer,
-.layout-mobile #itemDetailPage:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)) {
+.layout-mobile #itemDetailPage:is(:has(.detailImageContainer .cardImageIcon:is(.album, .audiotrack, .queue, .book, .live_tv)), :has(.programGuideSection:not(.hide))) {
     --sf-page-align: center;
 }

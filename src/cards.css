@@ -14,10 +14,28 @@
     color: var(--c-text) !important;
 }
 
-.sectionTitleTextButton > .material-icons {
+[dir] .sectionTitleTextButton > .material-icons,
+[dir] .sectionTitleTextButton > .MuiSvgIcon-root {
+    margin: 0;
     margin-inline-start: 0.15em;
+    padding: 0;
     color: var(--c-dim);
     font-size: 0.75em;
+}
+
+/* On phones the title has space above it, inside its own box */
+.layout-mobile [dir] .sectionTitleTextButton > .material-icons,
+.layout-mobile [dir] .sectionTitleTextButton > .MuiSvgIcon-root {
+    margin-top: 0.6875rem;
+}
+
+.sectionTitleTextButton {
+    display: inline-flex;
+    align-items: center;
+}
+
+.sectionTitleTextButton > .sectionTitle {
+    margin-bottom: 0;
 }
 
 .homePage .verticalSection {
@@ -217,10 +235,12 @@
     left: auto;
 }
 
-.cardOverlayContainer > .cardOverlayFab-primary:hover {
-    color: var(--c-on-accent);
-    background: var(--c-accent);
-    transform: scale(1.08);
+@media (hover: hover) {
+    .cardOverlayContainer > .cardOverlayFab-primary:hover {
+        color: var(--c-on-accent);
+        background: var(--c-accent);
+        transform: scale(1.08);
+    }
 }
 
 .cardOverlayButton-br {
@@ -301,6 +321,25 @@
 .alphaPickerButton-selected {
     color: var(--c-on-accent);
     background: var(--c-accent);
+}
+
+/* The one in the Modern layout is placed for a shorter bar, and runs off the bottom of most phones. */
+.MuiBox-root.alphaPicker-fixed-right {
+    top: calc(var(--sf-nav) + 3.5rem) !important;
+}
+
+@media (max-width: 599px) {
+    .MuiBox-root.alphaPicker-fixed-right {
+        top: calc(var(--sf-nav) + 6.75rem) !important;
+    }
+}
+
+.MuiBox-root.alphaPicker-fixed-right .MuiToggleButton-root {
+    height: min(1.45rem, calc((100vh - var(--sf-nav) - 8rem) / 27));
+    height: min(1.45rem, calc((100dvh - var(--sf-nav) - 8rem) / 27));
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1;
 }
 
 /* Selecting several items at once */

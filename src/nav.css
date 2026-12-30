@@ -27,7 +27,9 @@
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child {
+    box-sizing: border-box;
     min-height: var(--sf-nav);
+    padding-top: env(safe-area-inset-top);
 }
 
 /* The links, in one floating pill */
@@ -55,9 +57,11 @@
     transition: color 0.2s, background 0.2s;
 }
 
-.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root:hover {
-    color: var(--c-text);
-    background: var(--c-hover);
+@media (hover: hover) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-root:hover {
+        color: var(--c-text);
+        background: var(--c-hover);
+    }
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-startIcon {
@@ -71,10 +75,16 @@
 
 /* Current page. Jellyfin marks libraries itself but not Home, so Home lights up when nothing else is. */
 .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-textPrimary,
-.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-textPrimary:hover,
 :root:has(#indexPage:not(.hide)) .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root:not(:has(> .MuiButton-textPrimary)) > .MuiButton-root:first-child {
     color: var(--c-on-accent);
     background: var(--c-accent);
+}
+
+@media (hover: hover) {
+    .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root .MuiButton-textPrimary:hover {
+        color: var(--c-on-accent);
+        background: var(--c-accent);
+    }
 }
 
 /* SyncPlay, Cast and Search share a capsule; the profile picture sits next to it. */
@@ -103,8 +113,10 @@
     font-size: 1.3rem;
 }
 
-.MuiIconButton-root:hover {
-    background: var(--c-hover);
+@media (hover: hover) {
+    .MuiIconButton-root:hover {
+        background: var(--c-hover);
+    }
 }
 
 .MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child {
@@ -167,8 +179,9 @@
 
 /* Drawer (phones and small windows) */
 .MuiDrawer-paper {
-    width: min(19rem, 82vw);
-    padding: 0.75rem;
+    box-sizing: border-box;
+    width: min(calc(19rem + env(safe-area-inset-left)), 82vw);
+    padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
     background: var(--c-menu);
     -webkit-backdrop-filter: blur(40px) saturate(1.8);
     backdrop-filter: blur(40px) saturate(1.8);
@@ -181,8 +194,10 @@
     border-radius: 12px;
 }
 
-.MuiDrawer-paper .MuiListItemButton-root:hover {
-    background: var(--c-hover);
+@media (hover: hover) {
+    .MuiDrawer-paper .MuiListItemButton-root:hover {
+        background: var(--c-hover);
+    }
 }
 
 .MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
@@ -248,12 +263,18 @@
     font-size: 0.9375rem;
 }
 
-.MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiButtonBase-root:hover {
-    background: var(--c-hover);
+@media (hover: hover) {
+    .MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .MuiButtonBase-root:hover {
+        background: var(--c-hover);
+    }
 }
 
 .MuiAppBar-root > .MuiToolbar-root + .MuiToolbar-root .MuiButtonGroup-root .Mui-disabled {
     color: var(--c-faint);
+}
+
+.MuiButtonGroup-root:empty {
+    display: none;
 }
 
 /* Devices still set to a Legacy display mode keep the old bar. It only needs to stay readable. */

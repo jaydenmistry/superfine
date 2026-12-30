@@ -8,6 +8,7 @@
  */
 
 .layout-tv {
+    --sf-gutter: 3.3%;
     --sf-nav: 5rem;
     --sf-hover-scale: 1;
     --sf-glass-blur: none;
@@ -91,9 +92,25 @@
     border-radius: 50% !important;
 }
 
+/* Cards are buttons here, and a button puts its contents in the middle: one line less text and the picture sits lower. */
+.layout-tv .itemsContainer:not(.vertical-list) {
+    align-items: flex-start;
+}
+
 /* Room for the ring at the edges of rows and grids */
 .layout-tv .verticalSection .sectionTitle {
     margin-bottom: 0.4rem;
+}
+
+.layout-tv .homeSectionsContainer .itemsContainer {
+    margin-top: 0.6rem;
+}
+
+/* Links in the middle of a line, such as the channel of a program: room around the highlight */
+.layout-tv .button-link.show-focus:focus,
+.layout-tv .button-link:focus {
+    border-radius: 0.15rem;
+    box-shadow: 0 0 0 0.3rem var(--c-text);
 }
 
 .layout-tv .vertical-wrap,
