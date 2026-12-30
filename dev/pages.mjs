@@ -69,7 +69,7 @@ const wake = page => page.run('document.dispatchEvent(new PointerEvent("pointerm
 /** What the second person sees */
 const MORE = {
     'more-home': { path: 'home', ready: '#homeTab .card' },
-    'more-home-live': { path: 'home', ready: '#homeTab .card', act: page => page.run('[...document.querySelectorAll("#homeTab .sectionTitle")].find(t => /On Now|Live TV/.test(t.textContent))?.scrollIntoView({ block: "center" })') },
+    'more-home-live': { path: 'home', ready: '#homeTab .card', act: page => page.run('[...document.querySelectorAll("#homeTab .sectionTitle")].filter(t => /On Now|Live TV/.test(t.textContent)).slice(0, 1).forEach(t => t.scrollIntoView({ block: "center" }))') },
     livetv: { path: tab(0), ready: '.card' },
     guide: { path: tab(1), ready: '.programCell' },
     channels: { path: tab(2), ready: '.card' },

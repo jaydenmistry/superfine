@@ -4,8 +4,9 @@
 """Make the README's pictures from screenshots of the test server.
 
 Take the screenshots first (see dev/shots.mjs), then run: uv run dev/readme-pictures.py
+With names after it, such as live-tv, it makes only those and leaves the others alone.
 
-  node dev/shots.mjs desktop --only home,show,lyrics,login
+  node dev/shots.mjs desktop --only home,show,lyrics,login,guide
   node dev/shots.mjs desktop --only home --theme <each color theme>
   (the home pages leave out Next Up, to make room for posters:
    --css '.homeSectionsContainer .verticalSection:has(a[href*="nextup"]){display:none}')
@@ -15,6 +16,7 @@ Take the screenshots first (see dev/shots.mjs), then run: uv run dev/readme-pict
 
 Lettering on the posters, the library tiles and the interface is all the theme's own font.
 """
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -50,14 +52,17 @@ def save(image, name):
     print(f"{path.name:16s}{image.width} x {image.height}  {path.stat().st_size / 1024:.0f} KB")
 
 
-for old in DOCS.glob("*.webp"):
-    old.unlink()
-save(shot("desktop-home", 1440, 22), "home")
-save(shot("desktop-show", 1440, 22), "show")
-save(grid([shot(f"desktop-home@{theme}", 640, 14) for theme in ("dark", "wmc", "blueradiance", "purplehaze", "light", "appletv")], 3, 20), "colors")
-save(shot("desktop-lyrics", 960, 18), "lyrics")
-save(shot("desktop-season-list@guard", 960, 18), "spoilers")
-save(shot("desktop-login", 960, 18), "login")
-save(shot("tv-artwork", 960, 18), "tv")
-save(grid([shot(f"phone-{page}", 390, 40) for page in ("home", "show", "movies", "album", "lyrics")], 5, 24), "phone")
-save(shot("builder", 1440, 22), "builder")
+PICTURES = {
+    "home": lambda: shot("desktop-home", 1440, 22),
+    "show": lambda: shot("desktop-show", 1440, 22),
+    "colors": lambda: grid([shot(f"desktop-home@{theme}", 640, 14) for theme in ("dark", "wmc", "blueradiance", "purplehaze", "light", "appletv")], 3, 20),
+    "lyrics": lambda: shot("desktop-lyrics", 960, 18),
+    "spoilers": lambda: shot("desktop-season-list@guard", 960, 18),
+    "login": lambda: shot("desktop-login", 960, 18),
+    "tv": lambda: shot("tv-artwork", 960, 18),
+    "live-tv": lambda: shot("desktop-guide", 1440, 22),
+    "phone": lambda: grid([shot(f"phone-{page}", 390, 40) for page in ("home", "show", "movies", "album", "lyrics")], 5, 24),
+    "builder": lambda: shot("builder", 1440, 22),
+}
+for name in sys.argv[1:] or PICTURES:
+    save(PICTURES[name](), name)

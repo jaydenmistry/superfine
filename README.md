@@ -50,6 +50,8 @@ Jellyfin picks the sign-in posters itself: movies and shows rated PG-13 or lower
 
 Superfine also covers Live TV and the book and comic readers, draws its own pictures for your libraries, matches Jellyfin's icons and subtitles to the rest of the interface, and works with a keyboard and with right-to-left languages.
 
+![Live TV guide](docs/live-tv.webp)
+
 ![On a phone](docs/phone.webp)
 
 ### Where it works
@@ -100,9 +102,15 @@ The theme builder writes these for you. By hand, add any of them after the impor
 
 The spoiler guard and faded posters need a recent browser, so they do nothing on TVs from before 2024.
 
-## If something looks old
+## Updates
 
-Browsers can hold on to the previous version for up to a week. A hard refresh (Ctrl+F5, or Cmd+Shift+R on a Mac) loads the new one. The version you have is at the bottom of the Settings page.
+You get new versions automatically, and [Releases](https://github.com/jaydenmistry/superfine/releases) lists what changed in each one. Browsers can hold on to the previous version for up to a week. A hard refresh (Ctrl+F5, or Cmd+Shift+R on a Mac) loads the new one. The version you have is at the bottom of the Settings page.
+
+To stay on one version, put its number in the import line instead of `main`:
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/jaydenmistry/superfine@0.2.1/superfine.css");
+```
 
 ## Working on it
 
