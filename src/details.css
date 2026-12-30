@@ -459,13 +459,19 @@
 }
 
 .listItemImageButton {
-    color: var(--c-text);
+    color: #fff;
     background: rgba(20, 20, 22, 0.6);
     border-radius: 50%;
 }
 
-/* It sits on a picture, so it keeps its dark backing when you point at it. */
+/* It sits on a picture, so it keeps its dark backing when you point at it or press it. */
+.listItemImage .listItemImageButton:active:not(:disabled) {
+    color: #fff;
+    background: rgba(20, 20, 22, 0.8);
+}
+
 .listItemImage .listItemImageButton:hover:not(:disabled) {
+    color: #fff;
     background: rgba(20, 20, 22, 0.8);
     transform: none;
 }

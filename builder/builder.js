@@ -74,7 +74,7 @@ function textOn(hex) {
 function declarations() {
     const changed = OPTIONS.filter(({ key }) => values[key] !== DEFAULTS[key]);
     return changed.flatMap(({ key, unit = '' }) => {
-        if (key === 'glass') return ['--sf-glass-blur: none;', '--sf-glass-fill: var(--c-raised);', '--sf-menu-fill: var(--c-raised);'];
+        if (key === 'glass') return ['--sf-glass-blur: none;', '--sf-glass-solid: 1;'];
         if (key === '--sf-accent') return [`${key}: ${values[key]};`, `--sf-on-accent: ${textOn(values[key])};`];
         return [`${key}: ${values[key]}${unit};`];
     });

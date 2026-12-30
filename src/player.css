@@ -162,8 +162,9 @@
     font-size: 0.8125rem;
 }
 
-.buttonActive {
-    color: var(--c-accent);
+/* Jellyfin colors these itself, and in Purple Haze it uses its own blue. */
+button.buttonActive {
+    color: var(--c-accent) !important;
 }
 
 /* Lyrics: large lines on the left, sharp where the song is and softer further away */

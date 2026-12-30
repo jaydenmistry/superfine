@@ -170,6 +170,11 @@ a[data-role="button"]:focus {
     transform: scale(0.92);
 }
 
+/* Purple Haze flashes them teal. */
+.paper-icon-button-light:active:not(:disabled) {
+    color: var(--c-text);
+}
+
 @media (hover: hover) and (pointer: fine) {
     .paper-icon-button-light:hover:not(:disabled) {
         color: var(--c-text);
@@ -238,6 +243,16 @@ a[data-role="button"]:focus {
     font-weight: 500;
 }
 
+/* Purple Haze makes these pale blue. */
+.checkboxLabel {
+    color: inherit;
+}
+
+.checkboxListLabel,
+.paperListLabel {
+    color: var(--c-dim);
+}
+
 .fieldDescription,
 .MuiFormHelperText-root {
     color: var(--c-dim);
@@ -258,11 +273,13 @@ a[data-role="button"]:focus {
 }
 
 .emby-checkbox:checked + span + .checkboxOutline {
+    border: 0;
     background: var(--c-accent);
     box-shadow: none;
 }
 
-.checkboxIcon {
+.checkboxIcon,
+.emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-checked {
     color: var(--c-on-accent);
 }
 

@@ -12,7 +12,7 @@
     --sf-nav: 5rem;
     --sf-hover-scale: 1;
     --sf-glass-blur: none;
-    --sf-glass-fill: var(--c-raised);
+    --sf-glass-solid: 1;
     font-size: 140%;
     /* This browser does not pick the right cut of the font by itself. */
     font-variation-settings: "opsz" 18;

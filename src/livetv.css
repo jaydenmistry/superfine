@@ -78,7 +78,7 @@
  * makes any color readable. In the guide they are too small for that, so there they get a hairline edge.
  */
 .card[data-type="TvChannel"] .cardPadder,
-.card[data-type="TvChannel"] .cardImageContainer.defaultCardBackground {
+.card[data-type="TvChannel"] .defaultCardBackground {
     background: radial-gradient(ellipse at center, #5c5c62, #29292c 82%);
 }
 

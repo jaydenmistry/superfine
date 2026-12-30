@@ -296,6 +296,8 @@
     --c-hover: rgba(255, 255, 255, 0.1);
     --c-accent: var(--sf-accent, #fff);
     --c-on-accent: var(--sf-on-accent, #000);
-    --c-glass: var(--sf-glass-fill, rgba(34, 34, 38, 0.56));
+    --c-raised-channel: 28 28 30;
+    --c-solid: rgb(var(--c-raised-channel) / var(--sf-glass-solid));
+    --c-glass: var(--sf-glass-fill, var(--c-solid, rgba(34, 34, 38, 0.56)));
     --c-glass-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.34), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
 }

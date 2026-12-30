@@ -6,11 +6,12 @@
  *
  * The theme builder writes these for you: https://jaydenmistry.github.io/superfine/
  *
- * Four more have no default here because the default depends on the color theme:
+ * Five more have no default here because the default depends on the color theme:
  *     --sf-accent          highlight color
  *     --sf-on-accent       text on top of the highlight color
- *     --sf-glass-fill      color of the glass behind the nav and round buttons
- *     --sf-menu-fill       color of menus
+ *     --sf-glass-solid     1 makes the nav, round buttons and menus solid
+ *     --sf-glass-fill      your own color for the nav and round buttons
+ *     --sf-menu-fill       your own color for menus
  */
 :root {
     /* ---- Looks ---- */
